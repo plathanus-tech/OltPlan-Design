@@ -1,0 +1,31 @@
+import{j as e}from"./jsx-runtime-Cf8x2fCZ.js";import{m as W}from"./Question.es-Cm9sEDrH.js";import{B}from"./Button-DzZlp9nX.js";import{F as r,f as a}from"./FormField-MY80WSbo.js";import"./index-yBjzXJbu.js";import"./index-G8LIXM5I.js";import"./_commonjsHelpers-CqkleIqs.js";import"./IconBase.es-DRzS8A8q.js";import"./CheckCircle.es-Do2_eVPK.js";import"./XCircle.es-LiosX12q.js";import"./cx-2dOUpm6k.js";const Y={title:"Components/FormField",component:r,tags:["autodocs"],decorators:[o=>e.jsx("div",{style:{width:320},children:e.jsx(o,{})})],parameters:{docs:{description:{component:'Estrutura base de campo: label + controle + mensagem (ajuda/erro/sucesso), com `id`, `aria-describedby` e `aria-invalid` já ligados. `Input`, `Textarea`, `DatePicker` e `Dropdown` já usam FormField. Campos obrigatórios não levam marcação visual (é o padrão); marque os opcionais com `optional`, que exibe “(opcional)” — o texto é configurável por `optionalLabel`. `required` continua repassado ao controle para validação nativa e leitores de tela. Use-o diretamente só para controles próprios, aplicando `fieldControlClass` no controle para manter o mesmo visual. Atenção: pickers nativos (ex.: o calendário de `type="date"`) são do navegador e não seguem os tokens.'}}}},t={name:"Controle personalizado",render:()=>e.jsx(r,{label:"Código de acesso",helperText:"6 dígitos",required:!0,children:o=>e.jsx("input",{type:"text",inputMode:"numeric",maxLength:6,className:a,...o})})},d={name:"Com erro",render:()=>e.jsx(r,{label:"Código de acesso",error:"Informe os 6 dígitos.",children:o=>e.jsx("input",{type:"text",inputMode:"numeric",maxLength:6,className:a,...o})})},s={name:"Opcional",render:()=>e.jsx(r,{label:"Complemento",helperText:"Apartamento, bloco, sala…",optional:!0,children:o=>e.jsx("input",{type:"text",autoComplete:"address-line2",className:a,...o})})},i={name:"Com ação no rótulo",render:()=>e.jsx(r,{label:"Código do pedido",labelAction:e.jsx(B,{variant:"ghost",size:"sm",iconOnly:!0,"aria-label":"Onde encontro o código do pedido?",iconLeft:e.jsx(W,{size:16})}),children:o=>e.jsx("input",{type:"text",className:a,...o})})},n={name:"Compacto",render:()=>e.jsx(r,{label:"Filtrar por cidade",size:"sm",optional:!0,children:o=>e.jsx("input",{type:"text",className:a,...o})})},l={name:"Somente leitura",render:()=>e.jsx(r,{label:"Identificador",helperText:"Gerado automaticamente.",children:o=>e.jsx("input",{type:"text",readOnly:!0,value:"PED-2026-0042",className:a,...o})})};var m,c,p,u,x;t.parameters={...t.parameters,docs:{...(m=t.parameters)==null?void 0:m.docs,source:{originalSource:`{
+  name: 'Controle personalizado',
+  render: () => <FormField label="Código de acesso" helperText="6 dígitos" required>\r
+      {control => <input type="text" inputMode="numeric" maxLength={6} className={fieldControlClass} {...control} />}\r
+    </FormField>
+}`,...(p=(c=t.parameters)==null?void 0:c.docs)==null?void 0:p.source},description:{story:'Controle próprio com `fieldControlClass`. Para horário, prefira o `TimePicker` (o seletor de `type="time"` é do navegador).',...(x=(u=t.parameters)==null?void 0:u.docs)==null?void 0:x.description}}};var C,F,b;d.parameters={...d.parameters,docs:{...(C=d.parameters)==null?void 0:C.docs,source:{originalSource:`{
+  name: 'Com erro',
+  render: () => <FormField label="Código de acesso" error="Informe os 6 dígitos.">\r
+      {control => <input type="text" inputMode="numeric" maxLength={6} className={fieldControlClass} {...control} />}\r
+    </FormField>
+}`,...(b=(F=d.parameters)==null?void 0:F.docs)==null?void 0:b.source}}};var g,f,y,h,j;s.parameters={...s.parameters,docs:{...(g=s.parameters)==null?void 0:g.docs,source:{originalSource:`{
+  name: 'Opcional',
+  render: () => <FormField label="Complemento" helperText="Apartamento, bloco, sala…" optional>\r
+      {control => <input type="text" autoComplete="address-line2" className={fieldControlClass} {...control} />}\r
+    </FormField>
+}`,...(y=(f=s.parameters)==null?void 0:f.docs)==null?void 0:y.source},description:{story:"Só os campos opcionais são marcados. O texto do marcador vem de `optionalLabel` (i18n).",...(j=(h=s.parameters)==null?void 0:h.docs)==null?void 0:j.description}}};var v,O,N,z,L;i.parameters={...i.parameters,docs:{...(v=i.parameters)==null?void 0:v.docs,source:{originalSource:`{
+  name: 'Com ação no rótulo',
+  render: () => <FormField label="Código do pedido" labelAction={<Button variant="ghost" size="sm" iconOnly aria-label="Onde encontro o código do pedido?" iconLeft={<Question size={16} />} />}>\r
+      {control => <input type="text" className={fieldControlClass} {...control} />}\r
+    </FormField>
+}`,...(N=(O=i.parameters)==null?void 0:O.docs)==null?void 0:N.source},description:{story:"`labelAction`: ação ao lado do rótulo (fora do `<label>`), como um botão de ajuda.",...(L=(z=i.parameters)==null?void 0:z.docs)==null?void 0:L.description}}};var S,A,T,E,q;n.parameters={...n.parameters,docs:{...(S=n.parameters)==null?void 0:S.docs,source:{originalSource:`{
+  name: 'Compacto',
+  render: () => <FormField label="Filtrar por cidade" size="sm" optional>\r
+      {control => <input type="text" className={fieldControlClass} {...control} />}\r
+    </FormField>
+}`,...(T=(A=n.parameters)==null?void 0:A.docs)==null?void 0:T.source},description:{story:'`size="sm"`: rótulo menor e espaçamento reduzido, para filtros de tabela.',...(q=(E=n.parameters)==null?void 0:E.docs)==null?void 0:q.description}}};var I,P,k,D,M;l.parameters={...l.parameters,docs:{...(I=l.parameters)==null?void 0:I.docs,source:{originalSource:`{
+  name: 'Somente leitura',
+  render: () => <FormField label="Identificador" helperText="Gerado automaticamente.">\r
+      {control => <input type="text" readOnly value="PED-2026-0042" className={fieldControlClass} {...control} />}\r
+    </FormField>
+}`,...(k=(P=l.parameters)==null?void 0:P.docs)==null?void 0:k.source},description:{story:"Somente leitura: mantém a aparência de campo com fundo diferenciado.",...(M=(D=l.parameters)==null?void 0:D.docs)==null?void 0:M.description}}};const Z=["CustomControl","WithError","Optional","WithLabelAction","Compact","ReadOnly"];export{n as Compact,t as CustomControl,s as Optional,l as ReadOnly,d as WithError,i as WithLabelAction,Z as __namedExportsOrder,Y as default};

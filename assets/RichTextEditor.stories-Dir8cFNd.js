@@ -1,0 +1,22 @@
+import{j as e}from"./jsx-runtime-Cf8x2fCZ.js";import{r as N}from"./index-G8LIXM5I.js";import{R as M,a as X}from"./RichTextEditor-Byz6SSVO.js";import"./index-yBjzXJbu.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-BaBTCQBq.js";import"./index-B6ujFmsw.js";import"./ArrowClockwise.es-DN_-DA3Z.js";import"./IconBase.es-DRzS8A8q.js";import"./Eye.es-Ec5jsPnv.js";import"./LinkSimple.es-Chmj6Sy3.js";import"./TextItalic.es-DSYrZwxd.js";import"./PencilSimple.es-sGehrDvR.js";import"./cx-2dOUpm6k.js";import"./Button-DzZlp9nX.js";import"./Dialog-CnsIHyjz.js";import"./X.es-CWyr8Is0.js";import"./usePresence-BhcSto-_.js";import"./motion-BfkvTsWa.js";import"./focusable-D-LrAJZI.js";import"./FormField-MY80WSbo.js";import"./CheckCircle.es-Do2_eVPK.js";import"./XCircle.es-LiosX12q.js";import"./Input-BKXzQUM2.js";import"./Tooltip-BGHg4suF.js";const O='<h2>1. Aceitação dos termos</h2><p>Ao usar o aplicativo, você concorda com estes <strong>Termos de Uso</strong>. Leia com atenção antes de continuar.</p><h3>1.1 Quem pode usar</h3><ul><li><p>Pessoas maiores de 18 anos;</p></li><li><p>Empresas com CNPJ ativo.</p></li></ul><p>Dúvidas? Escreva para <a href="mailto:suporte@exemplo.com">suporte@exemplo.com</a>.</p>',ce={title:"Components/RichTextEditor",component:M,tags:["autodocs"],parameters:{docs:{description:{component:'Editor de texto rico simples para textos institucionais (termos, políticas). Negrito, itálico, título (H2), subtítulo (H3), listas, links, desfazer e refazer; "Visualizar" mostra o resultado. Guarda HTML: salve o que `onChange` devolve e a formatação volta igual. Use `RichTextView` para mostrar o texto no app.'}}}};function r(p){const[U,A]=N.useState(p.value??O);return e.jsx(M,{label:"Termos de uso",...p,value:U,onChange:A})}const a={name:"Padrão (interativo)",render:()=>e.jsx(r,{})},s={name:"Vazio",render:()=>e.jsx(r,{value:"",helperText:"Use títulos para separar as seções do documento"})},t={name:"Visualizando",render:()=>e.jsx(r,{defaultPreview:!0})},i={name:"Com erro",render:()=>e.jsx(r,{value:"",error:"Escreva o texto dos termos."})},m={name:"Desabilitado",render:()=>e.jsx(r,{disabled:!0})},n={name:"Tamanho md",render:()=>e.jsx(r,{size:"md"})},o={name:"RichTextView (leitura no app)",render:()=>e.jsx(X,{html:O})};var c,d,u;a.parameters={...a.parameters,docs:{...(c=a.parameters)==null?void 0:c.docs,source:{originalSource:`{
+  name: 'Padrão (interativo)',
+  render: () => <Live />
+}`,...(u=(d=a.parameters)==null?void 0:d.docs)==null?void 0:u.source}}};var l,x,v;s.parameters={...s.parameters,docs:{...(l=s.parameters)==null?void 0:l.docs,source:{originalSource:`{
+  name: 'Vazio',
+  render: () => <Live value="" helperText="Use títulos para separar as seções do documento" />
+}`,...(v=(x=s.parameters)==null?void 0:x.docs)==null?void 0:v.source}}};var h,E,T;t.parameters={...t.parameters,docs:{...(h=t.parameters)==null?void 0:h.docs,source:{originalSource:`{
+  name: 'Visualizando',
+  render: () => <Live defaultPreview />
+}`,...(T=(E=t.parameters)==null?void 0:E.docs)==null?void 0:T.source}}};var g,L,V;i.parameters={...i.parameters,docs:{...(g=i.parameters)==null?void 0:g.docs,source:{originalSource:`{
+  name: 'Com erro',
+  render: () => <Live value="" error="Escreva o texto dos termos." />
+}`,...(V=(L=i.parameters)==null?void 0:L.docs)==null?void 0:V.source}}};var z,f,j;m.parameters={...m.parameters,docs:{...(z=m.parameters)==null?void 0:z.docs,source:{originalSource:`{
+  name: 'Desabilitado',
+  render: () => <Live disabled />
+}`,...(j=(f=m.parameters)==null?void 0:f.docs)==null?void 0:j.source}}};var C,P,R;n.parameters={...n.parameters,docs:{...(C=n.parameters)==null?void 0:C.docs,source:{originalSource:`{
+  name: 'Tamanho md',
+  render: () => <Live size="md" />
+}`,...(R=(P=n.parameters)==null?void 0:P.docs)==null?void 0:R.source}}};var b,S,w,D,H;o.parameters={...o.parameters,docs:{...(b=o.parameters)==null?void 0:b.docs,source:{originalSource:`{
+  name: 'RichTextView (leitura no app)',
+  render: () => <RichTextView html={EXEMPLO} />
+}`,...(w=(S=o.parameters)==null?void 0:S.docs)==null?void 0:w.source},description:{story:"O mesmo HTML mostrado fora do editor, como no app.",...(H=(D=o.parameters)==null?void 0:D.docs)==null?void 0:H.description}}};const de=["Padrao","Vazio","Visualizar","ComErro","Desabilitado","Compacto","Leitura"];export{i as ComErro,n as Compacto,m as Desabilitado,o as Leitura,a as Padrao,s as Vazio,t as Visualizar,de as __namedExportsOrder,ce as default};

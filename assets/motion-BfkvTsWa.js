@@ -1,0 +1,1 @@
+const o={durationExit:100,durationNormal:250,easeEnter:"cubic-bezier(0.2, 0.8, 0.3, 1)"},n=()=>{var e;return typeof window<"u"&&!!((e=window.matchMedia)!=null&&e.call(window,"(prefers-reduced-motion: reduce)").matches)};export{o as m,n as p};

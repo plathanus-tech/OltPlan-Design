@@ -1,0 +1,1 @@
+import{r as u}from"./index-G8LIXM5I.js";import{m as n,p as i}from"./motion-BfkvTsWa.js";function m(t,r=n.durationExit){const[o,e]=u.useState(t);return u.useEffect(()=>{if(t){e(!0);return}if(i()){e(!1);return}const s=window.setTimeout(()=>e(!1),r);return()=>window.clearTimeout(s)},[t,r]),{mounted:t||o,closing:!t&&o}}export{m as u};

@@ -1,0 +1,1 @@
+const e="oltplan-tema";function o(){try{const t=localStorage.getItem(e);return t==="dark"||t==="light"?t:null}catch{return null}}function a(t){document.body.setAttribute("data-theme",t),document.documentElement.setAttribute("data-theme",t)}function c(t){try{localStorage.setItem(e,t)}catch{}a(t)}export{e as C,a,c as e,o as t};

@@ -1,0 +1,1 @@
+const{addons:n}=__STORYBOOK_MODULE_PREVIEW_API__,t="ds-prototype-nav";function e(){try{return window.parent!==window&&!!window.parent.document.querySelector("[data-prototype-nav]")}catch{return!1}}function r(o){if(e()){window.parent.postMessage({source:t,storyId:o},window.location.origin);return}n.getChannel().emit("selectStory",{storyId:o})}export{t as P,r as g};
