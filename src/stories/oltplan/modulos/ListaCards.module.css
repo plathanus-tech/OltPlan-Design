@@ -1,0 +1,82 @@
+/* Padrão das listagens: cartões clicáveis leves, só tokens. */
+.lista { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-lg); } /* REGRA: espaço entre cartões de qualquer lista = --spacing-lg (24px), no celular e no desktop */
+@media (min-width: 1024px) { .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.cartao {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--spacing-sm);
+  padding: var(--spacing-md); height: 100%;
+  color: var(--color-text-primary); text-decoration: none;
+  background: var(--color-bg-surface); border: var(--border-width-thin) solid var(--color-border-card); border-radius: var(--radius-card);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+.cartao:hover { border-color: var(--color-action-primary); background: var(--color-bg-subtle); }
+.cartao:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+.conteudo { display: flex; flex-direction: column; gap: var(--spacing-sm); min-width: 0; }
+.seta { color: var(--color-text-tertiary); }
+
+.meta { display: flex; flex-direction: column; gap: var(--spacing-2xs); min-width: 0; }
+.metaRotulo { font: var(--text-body-xs); color: var(--color-text-tertiary); }
+.metaValor { font: var(--text-body-s); color: var(--color-text-primary); overflow-wrap: anywhere; }
+.metaLarga { grid-column: 1 / -1; }
+.metas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: var(--spacing-md); }
+
+.barra { display: flex; align-items: center; justify-content: flex-end; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); }
+.filtros { display: flex; flex-direction: column; align-items: stretch; gap: var(--spacing-md); width: 100%; min-width: 0; }
+.paginacao { display: flex; justify-content: center; margin-top: var(--spacing-lg); }
+
+.linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-2xs) var(--spacing-sm); min-width: 0; }
+.titulo { flex: 1 1 8rem; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font: var(--text-subtitle-m); color: var(--color-text-primary); }
+.valor { font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--color-text-primary); }
+.apoio { flex-shrink: 0; font: var(--text-body-xs); color: var(--color-text-tertiary); }
+.apoioLinha { font: var(--text-body-s); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.busca { flex: 1; min-width: 0; }
+.botaoFiltros { flex-shrink: 0; }
+@media (max-width: 1023px) { .barra { flex-wrap: wrap; } .buscaLinha { flex-basis: 100%; } }
+.linkFiltros { display: inline-flex; align-items: center; gap: var(--spacing-xs); min-height: 2.5rem; padding: 0; border: 0; background: none; cursor: pointer; font: var(--text-body-s); color: var(--color-text-link); }
+.linkFiltros:hover { color: var(--color-text-link-hover); text-decoration: underline; }
+.linkFiltros:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-control); }
+
+/* Cartão com menu ⋮ (fora do link) */
+.item { position: relative; }
+/* Só a linha do título reserva espaço para o ⋮; os campos abaixo usam a largura toda do cartão */
+.comMenu .conteudo > :first-child { padding-right: calc(2.5rem + var(--spacing-xs) - var(--spacing-md)); }
+.menu { position: absolute; top: var(--spacing-xs); right: var(--spacing-xs); }
+.contagem { margin-right: auto; font: var(--text-body-s); color: var(--color-text-tertiary); }
+@media (max-width: 1023px) { .busca + .contagem { margin-right: auto; } }
+
+.acoes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--spacing-2xs); }
+.acao { width: 100%; display: flex; align-items: center; gap: var(--spacing-sm); min-height: 2.75rem; padding: 0 var(--spacing-sm); border: 0; border-radius: var(--radius-control); background: transparent; cursor: pointer; text-align: left; font: var(--text-body-m); color: var(--color-text-primary); }
+.acao:hover:not(:disabled) { background: var(--color-bg-subtle); }
+.acao:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: calc(var(--focus-ring-width) * -1); }
+.acao:disabled { color: var(--color-text-disabled); cursor: not-allowed; }
+.acaoIcone { display: inline-flex; color: var(--color-text-secondary); }
+.acao:disabled .acaoIcone { color: var(--color-text-disabled); }
+.nota { display: inline-flex; align-items: center; gap: var(--spacing-xs); font: var(--text-body-xs); color: var(--color-text-secondary); }
+
+/* Valor e situação juntos: a situação fica sempre logo abaixo do valor, 4px de distância */
+.grupo { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-xs); min-width: 0; }
+
+/* Sem menu, a seta ocupa o mesmo lugar do ⋮ (canto superior direito), para o topo dos cartões ficar igual */
+.setaBox { display: flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; pointer-events: none; }
+
+/* Busca + filtro (só ícone) na mesma linha */
+.buscaLinha { flex: 1; display: flex; align-items: center; gap: var(--spacing-sm); min-width: 0; }
+@media (max-width: 1023px) { .buscaLinha { flex: 1 1 100%; } }  /* a quantidade (contagem) desce para abaixo da busca */
+
+.estatico:hover { border-color: var(--color-border-card); background: var(--color-bg-surface); }
+.tituloLista { display: flex; flex-direction: column; gap: var(--spacing-xs); margin-bottom: var(--spacing-md); }
+.tituloListaTexto { margin: 0; font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--color-text-primary); }
+.tituloListaApoio { margin: 0; font: var(--text-body-s); color: var(--color-text-secondary); }
+
+/* Rodapé do painel de filtros: Limpar numa ponta, Aplicar na outra */
+.filtrosRodape { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-md); }
+
+/* Filtro de ano direto na tela: o ano tem 4 dígitos, então o campo é estreito */
+.filtroAno { width: 7.5rem; flex: 0 0 auto; }
+.tituloComFiltro { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); }
+.tituloComFiltro > :first-child { min-width: 0; flex: 1 1 auto; }
+/* Celular e tablet: o filtro de ano ocupa a largura toda, abaixo do título (respeita o padding da página) */
+@media (max-width: 1023px) {
+  .tituloComFiltro { flex-direction: column; align-items: stretch; gap: var(--spacing-sm); }
+  .tituloComFiltro .filtroAno { width: 100%; }
+}

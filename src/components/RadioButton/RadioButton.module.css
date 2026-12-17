@@ -1,0 +1,78 @@
+.fieldset { border: none; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.group { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.group.horizontal { flex-direction: row; flex-wrap: wrap; gap: var(--spacing-md); }
+
+.label {
+  padding: 0;
+  font: var(--text-body-m);
+  font-weight: var(--font-weight-label);
+  line-height: var(--line-height-snug);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+/* Ação inline: acompanha o texto da pergunta; a margem negativa evita que o botão (36px) aumente a altura da linha */
+.ultimaPalavra { white-space: nowrap; }
+.labelAction { display: inline-flex; vertical-align: text-bottom; margin-left: var(--spacing-2xs); }
+
+.option {
+  position: relative;
+  display: inline-flex; align-items: flex-start; gap: var(--spacing-sm);
+  min-width: 24px; min-height: 24px;
+  cursor: pointer; user-select: none;
+}
+.option.disabled { cursor: not-allowed; }
+.option.disabled .circle {
+  background: var(--color-status-disabled-bg);
+  border-color: var(--color-border-disabled);
+}
+.option.disabled.checked .circle {
+  background: var(--color-text-disabled);
+  box-shadow: inset 0 0 0 var(--radio-gap) var(--color-status-disabled-bg);
+}
+.option.disabled .optionLabel { color: var(--color-text-disabled); }
+
+.input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+/* A bolinha é desenhada no próprio círculo (fundo + anel interno da cor da superfície), não num elemento
+   posicionado: assim fica sempre concêntrica, mesmo quando o componente cai em posição fracionada de pixel. */
+.circle {
+  --radio-gap: 3px;   /* (18 − 2×2 de borda − 8 da bolinha) / 2 */
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border: var(--border-width-medium) solid var(--color-border-muted);
+  border-radius: 50%;
+  background: var(--color-bg-surface);
+  flex-shrink: 0;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.checked .circle {
+  border-color: var(--color-action-primary);
+  background: var(--color-action-primary);
+  box-shadow: inset 0 0 0 var(--radio-gap) var(--color-bg-surface);
+}
+.option:has(input:focus-visible) .circle {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+.option:has(input[aria-invalid="true"]) .circle {
+  border-color: var(--color-action-error);
+}
+/* No erro, a bolinha acompanha a borda (vermelha), em vez de verde dentro de anel vermelho */
+.option.checked:has(input[aria-invalid="true"]) .circle {
+  background: var(--color-action-error);
+}
+
+.error { composes: error from '../FormField/FormField.module.css'; }
+.msgIcon { composes: msgIcon from '../FormField/FormField.module.css'; }
+
+
+.optionLabel { font: var(--text-body-m); color: var(--color-text-primary); }
+
+.optionText { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.optionDescription { font: var(--text-body-s); color: var(--color-text-tertiary); }
+.option.disabled .optionDescription { color: var(--color-text-disabled); }
+
+/* Com descrição, o círculo acompanha a primeira linha (rótulo): 22 de linha, 18 de círculo */
+.option .circle { margin-top: var(--spacing-2xs); }

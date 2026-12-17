@@ -1,0 +1,178 @@
+/* Painel Admin: só layout, com tokens. */
+.coluna { display: flex; flex-direction: column; gap: var(--spacing-xl); max-width: 40rem; width: 100%; }
+.larga { max-width: 64rem; }
+.secao { margin: 0; font: var(--text-subtitle-xl); letter-spacing: var(--text-subtitle-xl-tracking); color: var(--color-text-primary); }
+.bloco { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.linha2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }
+@media (max-width: 639px) { .linha2 { grid-template-columns: minmax(0, 1fr); } }
+.acoesDireita { display: flex; justify-content: flex-start; gap: var(--spacing-sm); flex-wrap: wrap; }
+@media (max-width: 767px) { .acoesDireita { flex-direction: column-reverse; gap: var(--spacing-md); } .acoesDireita > * { width: 100%; } }
+
+/* Indicadores do Dashboard */
+/* Indicadores: um cartão ao lado do outro no desktop */
+.indicadores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--spacing-md); }
+.indicadores3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.indicadores4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1279px) { .indicadores { grid-template-columns: repeat(3, minmax(0, 1fr)); } .indicadores4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .indicadores, .indicadores3, .indicadores4 { grid-template-columns: minmax(0, 1fr); } }
+.tituloIcone { display: inline-flex; align-items: center; gap: var(--spacing-xs); font: var(--text-subtitle-m); color: var(--color-text-primary); }
+.tituloIcone svg { flex-shrink: 0; color: var(--color-action-primary); }
+.kpiValor { margin: 0; font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); color: var(--color-text-primary); overflow-wrap: anywhere; }
+.kpiApoio { margin: var(--spacing-2xs) 0 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.paineis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }
+@media (max-width: 1023px) { .paineis { grid-template-columns: minmax(0, 1fr); } }
+
+/* Gráfico em anel: assinaturas por plano */
+.planosGrafico { display: flex; flex-direction: column; align-items: stretch; gap: var(--spacing-lg); }
+.anel { position: relative; width: 10rem; height: 10rem; flex-shrink: 0; }
+.anel svg { width: 100%; height: 100%; display: block; }
+.anel { align-self: center; }
+.anelFundo { stroke: var(--color-bg-subtle); }
+.fatia0 { stroke: var(--color-brand-700); }
+.fatia1 { stroke: var(--color-brand-400); }
+.fatia2 { stroke: var(--color-blue-300); }
+.fatia3 { stroke: var(--color-gray-400); }
+.anelCentro { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.anelTotal { font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); color: var(--color-text-primary); }
+.anelRotulo { font: var(--text-body-s); color: var(--color-text-tertiary); }
+.legendaPlanos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.legendaPlanos li { display: flex; align-items: center; gap: var(--spacing-xs); font: var(--text-body-m); color: var(--color-text-primary); }
+.marca { width: 0.75rem; height: 0.75rem; border-radius: var(--radius-pill); flex-shrink: 0; }
+.marca0 { background: var(--color-brand-700); }
+.marca1 { background: var(--color-brand-400); }
+.marca2 { background: var(--color-blue-300); }
+.marca3 { background: var(--color-gray-400); }
+.legendaNome { flex: 1; min-width: 0; }
+.legendaValor { font-weight: var(--font-weight-label); }
+.legendaQtd { font-weight: var(--font-weight-regular, inherit); color: var(--color-text-tertiary); }
+.porStatus { display: flex; flex-direction: column; gap: var(--spacing-md); }
+
+/* Lista "rótulo: valor" */
+.dados { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--spacing-md); font: var(--text-body-m); }
+.dados > div { display: grid; gap: var(--spacing-2xs); }
+.dados dt { color: var(--color-text-tertiary); font: var(--text-body-s); }
+.dados dd { margin: 0; color: var(--color-text-primary); }
+.cabecalhoDetalhe { display: flex; align-items: center; gap: var(--spacing-sm); flex-wrap: wrap; }
+.modulos { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--spacing-sm); }
+.legenda { margin: 0; font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.apoio { margin: 0; font: var(--text-body-m); color: var(--color-text-tertiary); }
+.logoParceiro { display: inline-flex; align-items: center; gap: var(--spacing-sm); }
+.formSecoes { display: flex; flex-direction: column; gap: var(--spacing-2xl); max-width: 40rem; width: 100%; }
+.formSecoes.larga { max-width: 64rem; }
+
+
+/* Módulos do plano só para consulta: lista com marcador, sem controle */
+.legendaApoio { margin: var(--spacing-2xs) 0 0; font: var(--text-body-s); color: var(--color-text-secondary); }
+.modulosLeitura { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--spacing-sm) var(--spacing-md); }
+.modulosLeitura li { display: flex; align-items: center; gap: var(--spacing-xs); font: var(--text-body-m); color: var(--color-text-primary); }
+.modulosLeitura svg { flex-shrink: 0; color: var(--color-text-success, var(--color-action-primary)); }
+
+/* Celular: menu hambúrguer abre o painel com os itens do menu lateral (sem barra inferior) */
+.menuSemBarra.menuSemBarra { bottom: 0; }
+.paginaCelular.paginaCelular { padding-bottom: var(--spacing-xl); }
+
+.antesTabela { margin-bottom: var(--spacing-lg); }
+/* Cinco indicadores lado a lado: o valor em dinheiro precisa caber na linha */
+@media (min-width: 1280px) {
+  .indicadores:not(.indicadores3):not(.indicadores4) .kpiValor { font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); }
+}
+
+.cheia.cheia { max-width: none; }
+
+/* Tabela com título próprio (sem cartão em volta): o título fica acima, como em qualquer listagem */
+.tabelaSecao { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.tabelaTopo { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); flex-wrap: wrap; }
+.tabelaTitulo { margin: 0; font: var(--text-subtitle-l); letter-spacing: var(--text-subtitle-l-tracking); color: var(--color-text-primary); }
+
+/* Indicador: ícone acima do rótulo */
+.indicadorTitulo { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-xs); font: var(--text-subtitle-m); color: var(--color-text-primary); }
+.indicadorTitulo svg { flex-shrink: 0; color: var(--color-action-primary); }
+
+/* Detalhe do parceiro: resumo de acessos em árvore (Ano → Mês → quem acessou), no padrão da visão hierárquica de equipamentos da Maglev */
+.arvore { display: flex; flex-direction: column; border: var(--border-width-thin) solid var(--color-border-subtle); border-radius: var(--radius-lg); background: var(--color-bg-surface); overflow: hidden; }
+.arvoreCab, .arvoreLinha { display: grid; grid-template-columns: minmax(0, 1fr) 8rem 9rem; align-items: center; column-gap: var(--spacing-md); padding-inline: var(--spacing-md); }
+.arvoreCab { padding-block: var(--spacing-sm); background: var(--color-bg-surface); border-bottom: var(--border-width-thin) solid var(--color-border-subtle); font: var(--text-body-s); font-family: var(--font-display); font-weight: var(--font-weight-label); color: var(--color-text-secondary); }
+.arvoreLista { margin: 0; padding: 0; list-style: none; }
+.arvoreLinha { min-height: 3.5rem; padding-block: var(--spacing-xs); border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.arvoreLinha:last-child { border-bottom: 0; }
+.arvoreGrupo { cursor: pointer; transition: background var(--transition-fast); }
+/* Zebra como a Table: a primeira linha (e as ímpares) em cinza, as pares na cor da tabela */
+.arvoreLista > .arvoreLinha:nth-child(odd) { background: var(--color-bg-stripe); }
+.arvoreLista > .arvoreLinha:nth-child(even) { background: var(--color-bg-row); }
+.arvoreLista > .arvoreLinha:hover { background: var(--color-bg-brand); }
+.arvoreNome { display: flex; align-items: center; gap: var(--spacing-xs); min-width: 0; }
+.arvoreVao { flex-shrink: 0; width: 0; }
+.arvoreChevronVazio { flex-shrink: 0; width: 2rem; }
+.arvoreLinha[data-nivel='1'] .arvoreVao { width: var(--spacing-lg); }
+.arvoreLinha[data-nivel='2'] .arvoreVao { width: calc(var(--spacing-lg) * 2); }
+.arvoreIcone { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: var(--radius-md); background: var(--color-brand-50); color: var(--color-action-primary); }
+.arvoreIconeAcesso { background: var(--color-bg-subtle); color: var(--color-text-secondary); }
+.arvoreTextos { display: flex; flex-direction: column; min-width: 0; }
+.arvoreQuando { font: var(--text-body-s); color: var(--color-text-secondary); }
+.arvoreNum { text-align: end; font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.arvoreAcao { display: flex; justify-content: flex-end; }
+.arvoreMais { display: flex; padding-block: var(--spacing-2xs); }
+.arvoreMais > button { margin-inline-start: calc(var(--spacing-lg) * 2 + 2.25rem); }
+.acessoNome { justify-self: start; padding: 0; text-align: start; font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-action-primary); background: none; border: 0; text-decoration: underline; cursor: pointer; border-radius: var(--radius-control); }
+.acessoNome:hover { color: var(--color-action-primary-hover, var(--color-action-primary)); }
+.acessoNome:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+.acessoApoio { font: var(--text-body-s); color: var(--color-text-secondary); }
+.acessoRotulo { color: var(--color-text-tertiary); font: var(--text-body-s); font-weight: var(--font-weight-body); }
+@media (max-width: 767px) {
+  .arvoreCab { display: none; }
+  .arvoreLinha { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--spacing-2xs); padding-inline: var(--spacing-sm); }
+  .arvoreLinha[data-nivel='1'] .arvoreVao { width: var(--spacing-md); }
+  .arvoreLinha[data-nivel='2'] .arvoreVao { width: var(--spacing-lg); }
+  .arvoreNome { grid-column: 1; grid-row: 1; }
+  .arvoreNum { grid-column: 2; grid-row: 1; }
+  .arvoreAcao { grid-column: 2; grid-row: 2; }
+  .arvoreQuando { grid-column: 1; grid-row: 2; padding-inline-start: calc(var(--spacing-lg) + 2rem + var(--spacing-xs)); }
+  .arvoreAcao:empty { display: none; }
+  .arvoreMais > button { margin-inline-start: var(--spacing-lg); }
+}
+
+/* Assinaturas: base ativa (discreta) e painel da cobrança */
+.baseAtiva { display: flex; align-items: center; gap: var(--spacing-xs); margin: 0 0 var(--spacing-lg); font: var(--text-body-m); color: var(--color-text-secondary); }
+.baseAtiva strong { font: var(--text-subtitle-m); color: var(--color-text-primary); }
+.seloCartao { display: flex; }
+.linhaClicavel tbody tr { cursor: pointer; }
+.linkCliente { color: var(--color-text-link); text-decoration: underline; text-underline-offset: 0.2em; }
+.linkCliente:hover { color: var(--color-text-link-hover); }
+.painelSecoes { display: flex; flex-direction: column; gap: var(--spacing-xl); }
+.painelSecao { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.painelTitulo { margin: 0; font: var(--text-subtitle-m); color: var(--color-text-primary); }
+.painelApoio { margin: calc(var(--spacing-2xs) * -1) 0 0; font: var(--text-body-s); color: var(--color-text-secondary); }
+
+/* Filtro de mês em Todos os acessos: só a largura do maior mês ("Fevereiro de 2026") + respiro e seta */
+.filtroMes { width: calc(15ch + 2 * var(--control-padding-x-md) + var(--spacing-xs) + var(--spacing-md)); }
+
+/* Abas com rótulos longos (ex.: "Resumo de acessos"): menos respiro lateral para o texto não ser cortado no celular */
+@media (max-width: 1023px) {
+  .abasCompactas [role="tablist"] { gap: 0; }
+  .abasCompactas [role="tab"] { padding-inline: var(--spacing-xs); }
+}
+/* Exportar no celular: 12px abaixo da busca (o espaço padrão entre blocos é 16px) */
+.acoesAposBusca { margin-top: calc(-1 * (var(--spacing-md) + var(--spacing-xs))); } /* o Stack deixa 32px entre blocos; sobram 12px */
+.acoesAposBusca > * { width: 100%; }
+
+/* Card Assinatura do cliente: dados em duas colunas, cancelamento em seção própria e texto livre expansível */
+.secoesAssinatura { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.dadosDuas { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); font: var(--text-body-m); }
+.dadosDuas > div { display: grid; gap: var(--spacing-2xs); align-content: start; }
+.dadosDuas dt { color: var(--color-text-tertiary); font: var(--text-body-s); }
+.dadosDuas dd { margin: 0; color: var(--color-text-primary); overflow-wrap: anywhere; }
+@media (max-width: 480px) { .dadosDuas { grid-template-columns: minmax(0, 1fr); } }
+.secaoCancelamento { display: flex; flex-direction: column; gap: var(--spacing-sm); padding-top: var(--spacing-md); border-top: var(--border-width-thin) solid var(--color-border-subtle); }
+.detalheCliente { display: flex; flex-direction: column; gap: var(--spacing-2xs); }
+.rotuloCampo { margin: 0; font: var(--text-body-s); color: var(--color-text-tertiary); }
+.textoLongo { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-2xs); width: 100%; }
+.textoLongo p { margin: 0; width: 100%; font: var(--text-body-m); color: var(--color-text-primary); white-space: pre-line; overflow-wrap: anywhere; }
+.textoLongoFechado { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+
+/* Código do cliente: discreto, logo abaixo do nome */
+.clienteCelula { display: flex; flex-direction: column; }
+.codigoCliente { font: var(--text-body-s); color: var(--color-text-tertiary); }
+
+/* Formulário dentro de Dialog (CNAE): 16px entre campos */
+.formDialogo { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.empresaRamo { display: flex; flex-direction: column; gap: var(--spacing-md); }

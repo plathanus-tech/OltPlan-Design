@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Protótipo · Validação/Leia antes" />
+
+# Protótipo · Validação
+
+> **Nada desta seção faz parte do produto.** É uma ferramenta para o **cliente validar o sistema** antes do
+> desenvolvimento. Não vai para o código final, não é componente da Base e não deve ser copiada para as telas.
+
+## O que é
+
+O **Navegador de Protótipo** mostra as telas do produto organizadas em **Jornada → Fluxo → Tela → Variante**
+(estados como erro, vazio, carregando), com a tela escolhida num quadro ao lado.
+
+- **Árvore** com busca, grupos recolhíveis e miniaturas ao vivo das telas. Cada tela com variantes vira um
+  accordion (fechado por padrão, com a quantidade ao lado); as variantes, também com miniatura, aparecem ao abrir.
+- **Anterior / Próxima** para seguir o fluxo na ordem (atalhos `[` e `]`; `\` esconde a árvore).
+- **Desktop, tablet e celular**, e **tema claro/escuro**.
+- **Link por tela** para mandar ao cliente uma tela específica.
+- Telas ainda não desenhadas aparecem como **"Em breve"**: a árvore também é o mapa da arquitetura.
+- **Notas para desenvolvimento** (regras de negócio, segurança), desligadas por padrão para a apresentação ficar
+  limpa. Ficam fora do código das telas e aparecem como marcadores numerados quando ligadas.
+
+## Como fica separado do produto
+
+| Onde | Como |
+|---|---|
+| **Pasta** | `src/prototype/`, com ponto de importação próprio (`src/prototype/index.ts`) |
+| **Exportação** | Não é exportado por `src/index.ts` (o que o produto importa) |
+| **Verificação** | `npm run check:tokens` falha se algum arquivo do produto importar de `prototype/` |
+| **Visual** | Neutro, sem a identidade do produto, com o selo **Protótipo** fixo |
+| **Telas** | As telas (ex.: `Patterns/Telas/Acesso`) recebem `onNavigate`; só as stories ligam isso ao navegador. No produto, quem liga é o roteador |
+
+## Como usar em um projeto
+
+1. Desenhe as telas como stories (uma story por tela e por estado).
+2. Crie a configuração das jornadas (veja `src/prototype/example.config.ts`): cada tela aponta para o `storyId`;
+   sem `storyId`, fica "Em breve".
+3. Para avançar de uma tela para outra no protótipo, a story chama `goToStory(storyId)` no `onNavigate` da tela.
+4. Escreva as notas para o time de desenvolvimento em `notes` (texto, telas e o seletor do elemento).
+5. Abra **Navegador de Protótipo** e use "Abrir em nova aba" do Storybook para apresentar em tela cheia.

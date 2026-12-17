@@ -1,0 +1,389 @@
+/* Sidebar — cores vêm dos tokens --color-nav-* (tokens.css). Aberta: 15.375rem · Recolhida: 4.875rem */
+
+.sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-height: 100dvh;
+  background: var(--color-nav-bg);
+  border-right: var(--border-width-thin) solid var(--color-nav-border);
+  padding: var(--spacing-xl) 0;
+  gap: var(--spacing-lg);
+  transition: width var(--transition-normal);
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.open   { width: 15.375rem; }
+.closed { width: 4.875rem; }
+/* Variante menu (mobile): só os links, largura total, altura do conteúdo, separada do header por borda */
+.menu {
+  width: 100%;
+  height: auto;
+  border-right: none;
+  border-bottom: var(--border-width-thin) solid var(--color-nav-border);
+  padding: var(--spacing-sm) 0;
+  gap: 0;
+}
+
+/* Logo + botão de recolher alinhados; o botão sobrepõe a borda direita */
+.logoRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--spacing-md);
+  min-height: 2.875rem;
+  flex-shrink: 0;
+}
+.logoWrap {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  overflow: hidden;
+}
+.logoWrap img, .logoWrap svg { max-height: 2.875rem; width: auto; display: block; }
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0 var(--spacing-sm);
+  gap: var(--spacing-md);
+}
+/* Aberta: o corpo cabe na altura da tela e rola sozinho quando os grupos expandidos passam do limite.
+   Recolhida fica sem rolagem, senão o Tooltip à direita dos itens seria recortado. */
+.open .body {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-nav-border) transparent;
+}
+.open .body > * { flex-shrink: 0; }
+.open .body > .spacer { flex: 1 0 0; }
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 var(--spacing-sm);
+  border: var(--border-width-thin) solid transparent;
+  border-left-width: 3px;
+  border-radius: var(--radius-control-sm);
+  background: transparent;
+  color: var(--color-nav-text);
+  font: var(--text-body-m);
+  font-family: inherit;
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  flex-shrink: 0;
+}
+.navItem:hover:not(.navItemActive) { background: var(--color-nav-hover-bg); }
+
+.navItemActive {
+  background: var(--color-nav-active-bg);
+  color: var(--color-nav-active-text);
+  border-left-color: var(--color-nav-active-accent);
+}
+
+.navItem:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.navIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.navLabel {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--color-action-primary);
+  flex-shrink: 0;
+}
+
+.spacer { flex: 1; }
+
+.bottomList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.separator {
+  height: var(--border-width-thin);
+  background: var(--color-nav-border);
+  margin: 0 0 var(--spacing-xs);
+}
+
+.userRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 0 var(--spacing-sm);
+  min-height: 2.5rem;
+  overflow: hidden;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.userName {
+  font: var(--text-body-s);
+  font-weight: var(--font-weight-body);
+  color: var(--color-nav-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userEmail {
+  font: var(--text-body-xs);
+  color: var(--color-nav-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Botão de recolher/expandir centralizado sobre a borda direita: metade dentro da sidebar, metade fora.
+   O posicionamento fica no envoltório (o Tooltip envolve o botão num span próprio). */
+.toggleAnchor {
+  position: absolute;
+  top: 50%;
+  right: calc(-12px - var(--border-width-thin) / 2);   /* metade do botão (24px) + metade da borda */
+  transform: translateY(-50%);
+  display: flex;
+  z-index: var(--z-sticky);
+}
+.toggleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: var(--border-width-thin) solid var(--color-brand-300);
+  border-radius: 50%;
+  background: var(--brand-primary);
+  color: var(--color-gray-50);
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+.toggleBtn:hover { background: var(--color-brand-400); box-shadow: var(--shadow-md); }
+.toggleBtn:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Grupo recolhível (accordion) ─────────────────────────────── */
+.group { position: relative; display: flex; flex-direction: column; flex-shrink: 0; }
+
+/* Linha da árvore: sai logo abaixo do centro do ícone do grupo e desce ao lado dos subitens. Fica no grupo
+   (não na lista, que recorta o que sai dela) e cresce junto com a abertura animada.
+   Centro do ícone = borda esquerda do item (3px) + padding (spacing-sm) + metade do ícone (10px). */
+.group {
+  --tree-x: calc(3px + var(--spacing-sm) + 10px);
+}
+.group::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--tree-x) - var(--border-width-thin) / 2);
+  top: calc(2.75rem / 2 + 10px + var(--spacing-xs));   /* centro do item + metade do ícone + respiro */
+  bottom: var(--spacing-xs);
+  width: var(--border-width-thin);
+  background: var(--color-nav-tree-line);   /* claro: gray-300 · escuro: texto secundário translúcido */
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  pointer-events: none;
+  z-index: 1;
+}
+.groupOpen::before { opacity: 1; transition: opacity var(--transition-normal) var(--delay-content); }
+
+/* Subitens: abrem e fecham com altura animada (grid 0fr → 1fr) e os itens entram com fade e leve deslize.
+   Fechado, visibility:hidden tira os subitens da ordem de tabulação e do leitor de tela. */
+.subWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--transition-normal), visibility var(--transition-normal);
+}
+.subWrapOpen { grid-template-rows: 1fr; visibility: visible; }
+.subClip { overflow: hidden; min-height: 0; }
+.subList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-sm);   /* espaço entre o grupo e o 1º subitem (antes era o gap do .group) */
+  opacity: 0;
+  transform: translateY(calc(var(--spacing-xs) * -1));
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+.subWrapOpen .subList {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--transition-normal) var(--delay-content), transform var(--transition-normal) var(--delay-content);
+}
+
+/* Grupo com subitem ativo (menu aberto): rótulo em destaque, sem fundo (o fundo é do subitem).
+   Com o menu recolhido, o grupo recebe o estilo de item ativo, já que os subitens não aparecem. */
+.navItemParentActive { color: var(--color-nav-active-text); font-weight: var(--font-weight-label); }
+
+.chevron {
+  display: inline-flex;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--color-nav-text-muted);
+  transition: transform var(--transition-normal);   /* no ritmo da abertura dos subitens */
+}
+.chevronOpen { transform: rotate(180deg); }
+
+/* Subitem: hierarquia menor — à direita da linha da árvore, mais baixo e em fonte menor.
+   Use sem ícone (a linha já mostra a hierarquia); se usar ícone, use em todos os subitens do grupo. */
+.subItem {
+  position: relative;
+  height: 2.25rem;
+  padding-left: var(--spacing-xl);   /* texto a ~14px à direita da linha da árvore */
+  font: var(--text-body-xs);
+  color: var(--color-nav-text-muted);
+  text-decoration: none;
+}
+.subItemPlain { padding-left: var(--spacing-xl); }
+.subItem:hover:not(.navItemActive) { color: var(--color-nav-text); }
+/* Subitem ativo: o trecho da linha ao lado dele fica na cor da marca (no lugar da barra lateral do item) */
+.subItem.navItemActive { color: var(--color-nav-active-text); border-left-color: transparent; }
+.subItem.navItemActive::before {
+  content: "";
+  position: absolute;
+  /* relativo à caixa de padding (depois da borda de 3px): linha em --tree-x a partir da borda externa */
+  left: calc(var(--tree-x) - 3px - var(--border-width-medium) / 2);
+  top: var(--spacing-xs);
+  bottom: var(--spacing-xs);
+  width: var(--border-width-medium);
+  border-radius: var(--radius-full);
+  background: var(--color-nav-active-accent);
+  z-index: 2;
+}
+
+/* Versão do produto: texto pequeno e discreto no fim do menu */
+.version {
+  flex-shrink: 0;
+  text-align: center;
+  font: var(--text-caption-s);
+  letter-spacing: var(--text-caption-s-tracking);
+  color: var(--color-nav-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Usuário + seletor de tema agrupados (o seletor fica logo abaixo do nome) */
+.userGroup {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-sm) + var(--spacing-xs));
+  margin-bottom: var(--spacing-xs);   /* respiro até o "Sair" */
+}
+
+/* Seletor de tema: controle segmentado (Claro | Escuro); recolhido, só os ícones, empilhados
+   para manter cada alvo com pelo menos 24 × 24px (WCAG 2.5.8). */
+.themeSwitch {
+  display: flex;
+  gap: var(--spacing-2xs);
+  min-height: 2rem;
+  padding: var(--spacing-2xs);
+  margin: 0 var(--spacing-sm);
+  border: var(--border-width-thin) solid var(--color-nav-border);
+  border-radius: var(--radius-control-sm);
+  background: var(--color-nav-hover-bg);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.closed .themeSwitch { flex-direction: column; margin: 0; }
+.themeSeg {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  min-height: var(--spacing-lg);
+  padding: 0 var(--spacing-xs);
+  border: none;
+  border-radius: calc(var(--radius-control-sm) - var(--spacing-2xs));
+  background: transparent;
+  color: var(--color-nav-text-muted);
+  
+  font: var(--text-body-xs); font-family: inherit;
+  font-weight: var(--font-weight-label);
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.themeIcon { width: 14px; height: 14px; }
+.themeSeg:hover:not(.themeSegActive) { color: var(--color-nav-text); }
+.themeSegActive { background: var(--color-nav-active-bg); color: var(--color-nav-active-text); }
+.themeSeg:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Sair: rótulo e ícone centralizados na linha */
+.logoutItem { justify-content: center; }
+.logoutItem .navLabel { flex: 0 1 auto; } /* o rótulo não estica: ícone + texto ficam centralizados juntos */
+
+/* Menu recolhido: subitens do grupo no popover ao lado do item (o painel é do Popover; aqui só o conteúdo) */
+.popTitulo { margin: 0; padding: var(--spacing-xs) var(--spacing-sm); font: var(--text-body-xs); color: var(--color-text-secondary); }
+.popItem {
+  display: flex; align-items: center; width: 100%; min-height: 2.25rem; padding: var(--spacing-xs) var(--spacing-sm);
+  border: 0; border-radius: var(--radius-control-sm); background: none; cursor: pointer;
+  font: var(--text-body-s); color: var(--color-text-primary); text-decoration: none; text-align: left;
+}
+.popItem:hover { background: var(--color-bg-subtle); }
+.popItem:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: calc(var(--focus-ring-offset) * -1); }
+.popItemActive { color: var(--color-text-brand); font-weight: var(--font-weight-label); }

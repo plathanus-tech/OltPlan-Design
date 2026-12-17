@@ -1,0 +1,6 @@
+/* O "i" não altera a altura da linha: a âncora ocupa 1 linha de texto (1.4em) e o botão de 32px fica centralizado nela */
+.ancora { position: relative; display: inline-block; flex-shrink: 0; vertical-align: text-bottom; width: var(--spacing-lg); height: 1.4em; margin-left: var(--spacing-2xs); }
+.botao { position: absolute; top: 50%; left: 50%; display: inline-flex; align-items: center; justify-content: center; width: var(--spacing-xl); height: var(--spacing-xl); transform: translate(-50%, -50%); padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--color-text-secondary); cursor: pointer; }
+.botao:hover { background: var(--color-bg-subtle); color: var(--color-text-primary); }
+.botao:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+.texto { margin: 0; max-width: 20rem; font: var(--text-body-s); color: var(--color-text-primary); }

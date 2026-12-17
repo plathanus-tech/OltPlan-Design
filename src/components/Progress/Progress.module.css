@@ -1,0 +1,15 @@
+.root { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--spacing-sm); flex-wrap: wrap; }
+.label { font: var(--text-body-m); color: var(--color-text-primary); }
+.value { font: var(--text-body-s); color: var(--color-text-tertiary); }
+.track { height: var(--spacing-sm); border-radius: var(--radius-full); background: var(--color-status-disabled-bg); overflow: hidden; }
+.bar { height: 100%; border-radius: var(--radius-full); transition: width var(--duration-base, 200ms) var(--ease-enter, ease-out); }
+.neutral { background: var(--color-status-disabled-fg); color: var(--color-text-tertiary); }
+.success { background: var(--color-status-success-fg); }
+.warning { background: var(--color-status-warning-fg); }
+.error { background: var(--color-status-error-fg); }
+.state { display: flex; align-items: center; gap: var(--spacing-xs); font: var(--text-body-s); background: none; }
+.state.success { color: var(--color-status-success-fg); }
+.state.warning { color: var(--color-status-warning-fg); }
+.state.error { color: var(--color-status-error-fg); }
+@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }

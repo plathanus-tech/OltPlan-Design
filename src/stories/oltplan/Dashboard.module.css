@@ -1,0 +1,191 @@
+/* Início do cliente: só layout, com tokens. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+@media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1023px) {
+  /* app: um card por linha (a Carmen Sans é larga demais para dois lado a lado) */
+  .grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-md); }
+}
+
+.valor {
+  margin: 0;
+  font: var(--text-heading-5);
+  letter-spacing: var(--text-heading-5-tracking);
+  color: var(--color-text-primary);
+}
+.apoio {
+  margin: var(--spacing-2xs) 0 0;
+  font: var(--text-body-m);
+  color: var(--color-text-tertiary);
+}
+.limiteTexto { margin: 0 0 var(--spacing-xs); font: var(--text-body-m); color: var(--color-text-secondary); }
+
+.atalhos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+@media (max-width: 1023px) { .atalhos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1023px) { .atalhos { grid-template-columns: minmax(0, 1fr); } }
+.atalhos > * { min-height: 3rem; }
+.atalhos > * { justify-content: flex-start; }
+
+.aviso { margin-bottom: var(--spacing-lg); }
+
+/* app: valores do mês e do ano cabem lado a lado sem cortar */
+@media (max-width: 1023px) {
+  .valor { font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); }
+}
+
+.atalhos > *, .acoesLargas > * { width: 100%; }
+
+/* Cartão de progresso do cadastro */
+.cadastro { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.gruposLista { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--spacing-sm); font: var(--text-body-m); color: var(--color-text-primary); }
+.gruposLista li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--spacing-sm); }
+
+/* ── Home do app (MEI): saudação, assistente, resumos e atalhos ── */
+.topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-md); margin-bottom: var(--spacing-lg); }
+.saudacao { margin: 0; font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); color: var(--color-text-primary); }
+.saudacao:focus { outline: none; }
+.dataTexto { margin: var(--spacing-2xs) 0 0; font: var(--text-body-m); color: var(--color-text-tertiary); }
+
+.assistente { display: flex; flex-direction: column; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); }
+.assistenteTitulo { margin: 0; display: flex; align-items: center; gap: var(--spacing-xs); font: var(--text-subtitle-m); color: var(--color-action-primary); }
+/* Sugestões: uma linha que rola de lado (sem barra), para não ocupar altura */
+.sugestoes {
+  margin: 0; padding: 0; list-style: none;
+  display: flex; gap: var(--spacing-xs); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;
+}
+.sugestoes::-webkit-scrollbar { display: none; }
+.sugestoes li { flex-shrink: 0; scroll-snap-align: start; }
+.sugestao {
+  min-height: 2.5rem; padding: 0 var(--spacing-md); white-space: nowrap; cursor: pointer;
+  font: var(--text-body-s); font-weight: var(--font-weight-label); color: var(--color-text-primary);
+  background: var(--color-bg-surface); border: var(--border-width-thin) solid var(--color-border-card); border-radius: var(--radius-pill);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+.sugestao:hover { border-color: var(--color-action-primary); }
+.sugestao:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+
+.atalhosSecao { margin-top: var(--spacing-lg); }
+.numeros { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }
+/* Cartões de resumo (um por assunto) */
+.cartoes { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.cartaoCorpo { display: flex; flex-direction: column; gap: var(--spacing-lg); }
+.tituloIcone { display: inline-flex; align-items: center; gap: var(--spacing-xs); font: var(--text-subtitle-m); color: var(--color-text-primary); }
+.tituloIcone svg { flex-shrink: 0; color: var(--color-action-primary); }
+.valorGrande { margin: 0; font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); color: var(--color-text-primary); }
+.apoioLinha { margin: var(--spacing-xs) 0 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.apoioLinha strong { font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.duas { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }
+.duas > div { display: flex; flex-direction: column; gap: var(--spacing-2xs); min-width: 0; }
+.duas dt { font: var(--text-body-s); color: var(--color-text-tertiary); }
+.duas dd { margin: 0; overflow-wrap: anywhere; }
+.numeroMedio { font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--color-text-primary); }
+.numeroPequeno { font: var(--text-subtitle-m); color: var(--color-text-primary); }
+.periodo { display: inline-flex; align-items: center; gap: var(--spacing-2xs); height: 1.5rem; padding: 0; border: 0; background: none; cursor: pointer; font: var(--text-body-s); font-weight: var(--font-weight-label); color: var(--color-text-link); }
+.periodo:hover { color: var(--color-text-link-hover); text-decoration: underline; }
+.periodo:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
+/* aproxima o conteúdo do título do card em 12px */
+.colado { margin-top: calc(var(--spacing-xs) * -3); }
+.periodoOpcao { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); min-height: 2.5rem; padding: 0 var(--spacing-sm); border: 0; border-radius: var(--radius-control); background: none; cursor: pointer; text-align: left; font: var(--text-body-m); color: var(--color-text-primary); }
+.periodoOpcao:hover { background: var(--color-bg-subtle); }
+.periodoOpcao[aria-pressed="true"] { font-weight: var(--font-weight-label); }
+.periodoOpcao:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+.divisor { padding-top: var(--spacing-md); border-top: var(--border-width-thin) solid var(--color-border-card); }
+.duas > .comIcone { flex-direction: column; align-items: flex-start; gap: var(--spacing-xs); }
+.comIcone > div { display: flex; flex-direction: column; gap: var(--spacing-2xs); min-width: 0; }
+.comIcone svg { flex-shrink: 0; color: var(--color-text-tertiary); }
+.limite { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.limiteNota { margin: 0; font: var(--text-body-xs); color: var(--color-text-tertiary); }
+.numeros dt { font: var(--text-body-s); color: var(--color-text-tertiary); }
+.numeros dd { margin: var(--spacing-2xs) 0 0; font: var(--text-subtitle-l); color: var(--color-text-primary); overflow-wrap: anywhere; }
+
+.atalhosSecao { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.secao { margin: 0; font: var(--text-subtitle-l); color: var(--color-text-primary); }
+.tiles { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-sm); }
+.tile {
+  position: relative; width: 100%; min-height: 5.5rem; padding: var(--spacing-md) var(--spacing-xs);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-xs);
+  cursor: pointer; text-align: center; color: var(--color-text-primary);
+  background: var(--color-bg-surface); border: var(--border-width-thin) solid var(--color-border-card); border-radius: var(--radius-card);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+.tile:hover { border-color: var(--color-action-primary); background: var(--color-bg-subtle); }
+.tile:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+.tileIcone { display: inline-flex; color: var(--color-action-primary); }
+.tileTexto { font: var(--text-body-s); font-weight: var(--font-weight-label); }
+.tileBadge { position: absolute; top: var(--spacing-xs); right: var(--spacing-xs); }
+
+/* Assistente na home: botão largo que abre o chat (não é campo de digitação) */
+.pergunta {
+  width: 100%; display: flex; align-items: center; gap: var(--spacing-sm);
+  min-height: 4rem; padding: var(--spacing-sm) var(--spacing-sm); cursor: pointer; text-align: left;
+  --texto-faixa: var(--color-gray-50);
+  color: var(--texto-faixa);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--brand-primary) 84%, white) 0%, var(--brand-primary) 52%, color-mix(in srgb, var(--brand-primary) 82%, black) 100%);
+  border: 0; border-radius: var(--radius-lg);
+  transition: filter var(--transition-fast);
+}
+.pergunta:hover { filter: brightness(1.12); }
+.pergunta:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+.perguntaIcone { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; color: var(--brand-primary); background: var(--texto-faixa); border-radius: var(--radius-full); }
+.perguntaTextos { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.perguntaTitulo { font: var(--text-body-s); color: color-mix(in srgb, var(--texto-faixa) 78%, transparent); }
+.perguntaApoio { font: var(--text-body-s); font-weight: var(--font-weight-label); color: var(--texto-faixa); }
+.assistente + .tiles { margin-bottom: var(--spacing-lg); }
+
+/* No celular o sino fica no cabeçalho do app */
+.sino { display: inline-flex; }
+@media (max-width: 767px) { .sino { display: none; } }
+
+/* Atalhos: todos com a mesma altura da linha */
+.tiles > li { display: flex; }
+.tiles .tile { height: 100%; }
+
+/* Com / sem emissão de nota: uma linha por item (ícone + rótulo à esquerda, valor à direita), sempre cabe */
+.duas.divisor { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-sm); }
+.duas.divisor > .comIcone { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--spacing-sm); }
+.duas.divisor > .comIcone > div { display: contents; }
+.duas.divisor .comIcone dt { grid-column: 2; grid-row: 1; }
+.duas.divisor .comIcone dd { grid-column: 3; grid-row: 1; text-align: right; }
+
+/* Acessos rápidos: fundo levemente na cor da marca (tom bem claro), para se destacarem dos cartões brancos */
+.tile { background: var(--color-brand-100); border-color: transparent; }
+.tile:hover { background: color-mix(in oklab, var(--color-brand-100) 85%, var(--color-brand-300)); border-color: transparent; }
+.atalhos > button { background: var(--color-brand-100); border-color: transparent; }
+.atalhos > button:hover:not(:disabled) { background: color-mix(in oklab, var(--color-brand-100) 85%, var(--color-brand-300)); }
+/* Modo escuro: o texto vira claro, então o fundo claro da marca some o contraste. Usa a superfície escura com um toque da marca */
+:global([data-theme="dark"]) .tile,
+:global([data-theme="dark"]) .atalhos > button { background: color-mix(in oklab, var(--color-action-primary) 16%, var(--color-bg-surface)); border-color: transparent; }
+:global([data-theme="dark"]) .tileIcone { color: var(--color-action-primary-hover); }
+/* Botões secundários direto em .atalhos (sem tile): o azul padrão cai para 3,7:1 sobre o fundo tingido */
+:global([data-theme="dark"]) .atalhos > button { color: var(--color-action-primary-hover); }
+:global([data-theme="dark"]) .tile:hover,
+:global([data-theme="dark"]) .atalhos > button:hover:not(:disabled) { background: color-mix(in oklab, var(--color-action-primary) 26%, var(--color-bg-surface)); }
+
+/* Botão de texto sozinho na linha: largura total no celular, respeitando o padding */
+@media (max-width: 1023px) { .larguraCelular { width: 100%; } }
+
+/* Desktop: o botão do cartão fica à esquerda, onde a pessoa já está olhando */
+.rodapeEsq { display: flex; justify-content: flex-start; width: 100%; }
+
+/* Período do cartão fora do Início (sem ação): mesmo texto, sem seta */
+.periodoRotulo { display: inline-flex; align-items: center; gap: var(--spacing-2xs); height: 1.5rem; font: var(--text-body-s); font-weight: var(--font-weight-label); color: var(--color-text-link); }
+/* Cartão inteiro clicável */
+.cartaoClicavel { cursor: pointer; border-radius: var(--radius-card); }
+.cartaoClicavel:hover > * { border-color: var(--color-action-primary); }
+.cartaoClicavel:hover .periodoRotulo { color: var(--color-text-link-hover); text-decoration: underline; }
+.cartaoClicavel:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+
+/* Desktop: atalhos lado a lado, cada botão com o tamanho do próprio texto, sem quebrar em duas linhas */
+@media (min-width: 1024px) {
+  .atalhos { display: flex; flex-wrap: wrap; }
+  .atalhos > * { width: auto; white-space: nowrap; }
+}

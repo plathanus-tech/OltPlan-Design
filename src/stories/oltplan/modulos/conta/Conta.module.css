@@ -1,0 +1,50 @@
+/* Minha conta: só layout, com tokens. */
+.coluna { display: flex; flex-direction: column; gap: var(--spacing-lg); max-width: 40rem; }
+.secao { margin: 0; font: var(--text-subtitle-xl); letter-spacing: var(--text-subtitle-xl-tracking); color: var(--color-text-primary); }
+.texto { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.acoes { display: flex; justify-content: flex-start; gap: var(--spacing-sm); flex-wrap: wrap; }
+.acoesFim { justify-content: flex-start; }
+.linhaAcao { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); flex-wrap: wrap; }
+@media (max-width: 1023px) {
+  .acoes { flex-direction: column-reverse; gap: var(--spacing-md); }
+  .acoes > * { width: 100%; }
+  .linhaAcao > button { width: 100%; }
+}
+.criterios { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.criterio { display: flex; align-items: center; gap: var(--spacing-xs); font: var(--text-body-s); color: var(--color-text-secondary); }
+.criterioOk { color: var(--color-text-success); }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lista { margin: 0; padding-inline-start: var(--spacing-lg); display: flex; flex-direction: column; gap: var(--spacing-xs); font: var(--text-body-m); color: var(--color-text-primary); }
+.destaque { padding: var(--spacing-md); background: var(--color-bg-subtle); border-radius: var(--radius-card); display: flex; flex-direction: column; gap: var(--spacing-xs); align-items: flex-start; }
+.destaqueTitulo { margin: 0; font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.atualizado { margin: 0; font: var(--text-body-s); color: var(--color-text-secondary); }
+.paragrafo { margin: 0; font: var(--text-body-m); color: var(--color-text-primary); }
+.carregando { display: flex; flex-direction: column; gap: var(--spacing-md); }
+
+/* Telas sem cards: grupos direto na tela; título do grupo a 8px do primeiro item (subtítulo também a 8px) */
+.telaSecoes { display: flex; flex-direction: column; gap: var(--spacing-xl); }
+.grupo { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.apoioSecao { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.grupo .acoes { margin-top: var(--spacing-xs); }
+
+/* Título do grupo com o "i" ao lado */
+.tituloInfo { display: flex; align-items: center; gap: var(--spacing-xs); }
+
+
+/* Perfis de cadastro: lista simples dos perfis ativos */
+.perfisLista { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.perfilItem { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.perfilNome { font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.perfilDescricao { font: var(--text-body-m); color: var(--color-text-secondary); }
+
+/* Grupo separado do formulário: mais espaço e divisor acima */
+.grupoSeparado { margin-top: var(--spacing-xl); padding-top: var(--spacing-xl); border-top: var(--border-width-thin) solid var(--color-gray-200); }
+
+/* Termos: texto direto na tela, cada seção com título e parágrafo */
+.secaoTexto { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.subtituloTexto { margin: 0; font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--color-text-primary); }
+
+/* Excluir conta no celular: mais baixo para o rodapé e o campo ficarem acima da barra inferior */
+@media (max-width: 1023px) {
+  .dialogExcluir { max-height: 80dvh; }
+}

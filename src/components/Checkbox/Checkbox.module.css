@@ -1,0 +1,92 @@
+.field { composes: field from '../FormField/FormField.module.css'; align-items: flex-start; }
+
+.wrapper {
+  display: inline-flex; align-items: flex-start; gap: var(--spacing-sm);
+  position: relative;
+  min-width: 24px; min-height: 24px;
+  cursor: pointer; user-select: none;
+}
+
+.wrapper:has(input[aria-invalid="true"]) .box {
+  border-color: var(--color-action-error);
+}
+
+.error { composes: error from '../FormField/FormField.module.css'; }
+.msgIcon { composes: msgIcon from '../FormField/FormField.module.css'; }
+.wrapper.disabled { cursor: not-allowed; }
+.disabled .box,
+.disabled.checked .box,
+.disabled.indeterminate .box {
+  background: var(--color-status-disabled-bg);
+  border-color: var(--color-border-disabled);
+}
+.disabled .mark { color: var(--color-text-disabled); }
+.disabled .label { color: var(--color-text-disabled); }
+
+.input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.box {
+  position: relative;
+  overflow: hidden;
+  width: 18px; height: 18px;
+  margin-top: var(--spacing-2xs); /* acompanha a primeira linha do texto */
+  border: var(--border-width-medium) solid var(--color-border-muted);
+  border-radius: var(--radius-control-sm);
+  background: var(--color-bg-surface);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+/* Animação ao marcar: a cor da marca cresce do centro e preenche a caixa (com um leve “pop”),
+   depois o ✓ se desenha da esquerda para a direita. Ao desmarcar, o preenchimento encolhe de volta.
+   Com movimento reduzido, o global zera as durações e a troca é direta. */
+.box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-action-primary);
+  transform: scale(0);   /* sem raio próprio: a caixa (overflow hidden) já recorta os cantos */
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+.checked .box, .indeterminate .box { border-color: var(--color-action-primary); }
+.checked .box::before, .indeterminate .box::before { transform: scale(1); }
+.disabled .box::before { display: none; }
+.wrapper:has(input:focus-visible) .box {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.mark {
+  position: relative;
+  z-index: 1;   /* acima do preenchimento (que, com transform, pode ser pintado por cima) */
+  display: flex;
+  color: var(--color-on-action-primary);
+  line-height: 1;
+  animation: checkbox-draw var(--duration-fast) var(--ease-enter) var(--delay-content) both;
+}
+@keyframes checkbox-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+.label {
+  font: var(--text-body-m);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-snug);
+  color: var(--color-text-primary);
+}
+
+/* Link dentro do label (ex.: termos de uso): cor de link + sublinhado (WCAG 1.4.1) */
+.label a {
+  color: var(--color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  border-radius: var(--radius-control-sm);
+  transition: color var(--transition-fast);
+}
+.label a:hover { color: var(--color-text-link-hover); }
+.label a:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+.disabled .label a { color: var(--color-text-disabled); pointer-events: none; }

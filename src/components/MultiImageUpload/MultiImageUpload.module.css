@@ -1,0 +1,84 @@
+.input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+
+/* Quadrados lado a lado; quebram linha quando falta espaço */
+.grid {
+  position: relative;   /* referência do quadro que está saindo (posição absoluta) */
+  display: flex; flex-wrap: wrap; gap: var(--spacing-sm);
+  margin: 0; padding: 0; list-style: none;
+}
+.cell { position: relative; width: var(--spacing-4xl); height: var(--spacing-4xl); }
+/* O Tooltip envolve o quadrado num span: ele precisa ocupar a célula inteira */
+.cell > span:first-child { width: 100%; height: 100%; }
+
+.tile {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-xs);
+  width: 100%; height: 100%; padding: 0; overflow: hidden;
+  background: var(--color-bg-subtle);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-control);
+  font-family: inherit; color: var(--color-text-tertiary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+}
+.tile:hover:not(:disabled) { border-color: var(--color-action-primary); }
+.tile:focus-visible { outline: none; border-color: var(--color-border-focus); box-shadow: var(--focus-glow); }
+.tile:disabled { cursor: not-allowed; }
+.tile:disabled:not(.addTile) { cursor: default; }
+
+.img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.placeholder { display: inline-flex; }
+
+/* Quadrado de adicionar: tracejado e neutro, a cor primária só no ícone/texto */
+.addTile {
+  background: var(--color-bg-surface);
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--color-border-muted) 55%, transparent);
+  color: var(--color-text-brand);
+}
+.addTile:hover:not(:disabled), .dragging { background: var(--color-bg-brand); border-color: var(--color-action-primary); }
+.dragging { border-style: solid; }
+.addTile:disabled { background: var(--color-status-disabled-bg); border-color: var(--color-border-disabled); color: var(--color-text-disabled); }
+.addText { font: var(--text-body-xs); font-weight: var(--font-weight-label); line-height: var(--line-height-snug); }
+.invalid, .invalid:hover:not(:disabled) { border-color: var(--color-action-error); }
+
+/* Falha: borda e selo com ícone + texto (cor não é a única pista) */
+.tileFailed, .tileFailed:hover:not(:disabled) { border-color: var(--color-action-error); }
+.failedBadge {
+  position: absolute; left: var(--spacing-xs); bottom: var(--spacing-xs);
+  display: inline-flex; align-items: center; gap: var(--spacing-2xs);
+  padding: var(--spacing-2xs) var(--spacing-xs);
+  background: var(--color-status-error-bg); color: var(--color-status-error-fg);
+  border-radius: var(--radius-control-sm);
+  font: var(--text-body-xxs); font-weight: var(--font-weight-label);
+}
+
+/* Progresso: barra fina na base do quadrado */
+.track {
+  position: absolute; left: var(--spacing-sm); right: var(--spacing-sm); bottom: var(--spacing-sm);
+  height: var(--spacing-xs); overflow: hidden;
+  background: var(--color-bg-disabled); border-radius: var(--radius-pill);
+}
+.fill { display: block; height: 100%; background: var(--color-action-primary); border-radius: var(--radius-pill); transition: width var(--transition-fast); }
+.indeterminate .fill { width: 40%; animation: global(ds-indeterminate) 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .indeterminate .fill { animation: none; width: 100%; } }
+
+/* X no canto: 24×24 (WCAG 2.5.8), fora do botão do quadrado (não aninha botões) */
+.removeWrap { position: absolute; top: var(--spacing-xs); right: var(--spacing-xs); z-index: 1; }
+.remove {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--spacing-lg); height: var(--spacing-lg); padding: 0;
+  background: var(--color-bg-surface); color: var(--color-text-primary);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.remove:hover:not(:disabled) { background: var(--color-status-error-bg); color: var(--color-status-error-fg); }
+.remove:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+.remove:disabled { color: var(--color-text-disabled); cursor: not-allowed; }
+
+/* Remoção: o quadro removido some no lugar (fade + encolhe, 250ms) enquanto os demais já deslizam para o espaço
+   (JS, FLIP, --duration-normal). Movimento reduzido: sem animação. */
+@keyframes tile-out { to { opacity: 0; transform: scale(0.85); } }
+.cellLeaving { animation: tile-out var(--duration-normal) var(--ease-exit) forwards; pointer-events: none; z-index: 0; }

@@ -1,0 +1,58 @@
+/* Central de notificações: lista direta na tela, sem cartões. Só tokens. */
+.grupos { display: flex; flex-direction: column; gap: var(--spacing-lg); padding-top: var(--spacing-lg); max-width: 48rem; } /* largura máxima: o horário não se afasta do conteúdo em telas grandes */
+.grupo { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.grupoTitulo { margin: 0; padding: 0 var(--spacing-md); font: var(--text-subtitle-s); letter-spacing: var(--text-subtitle-s-tracking); color: var(--color-text-tertiary); text-transform: uppercase; }
+.lista { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--spacing-2xs); }
+
+.item {
+  width: 100%; display: flex; align-items: flex-start; gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md); text-align: left; cursor: pointer;
+  color: var(--color-text-primary); background: transparent; border: 0; border-radius: var(--radius-lg);
+  transition: background-color var(--transition-fast);
+}
+.item:hover { background: var(--color-bg-subtle); }
+/* Não lida: fundo levemente azulado, sem borda nem sombra */
+.itemNaoLida { background: color-mix(in srgb, var(--color-action-primary) 3%, transparent); }
+.itemNaoLida:hover { background: color-mix(in srgb, var(--color-action-primary) 6%, transparent); }
+.item:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+
+.icone { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-full); }
+/* Fundo do ícone: 1 tom acima do fundo base de cada status (mistura 10% da cor do ícone) */
+.info { color: var(--color-action-primary); background: color-mix(in oklab, var(--color-bg-subtle), var(--color-action-primary) 10%); }
+.sucesso { color: var(--color-status-success-fg); background: color-mix(in oklab, var(--color-status-success-bg), var(--color-status-success-fg) 10%); }
+.atencao { color: var(--color-status-warning-fg); background: color-mix(in oklab, var(--color-status-warning-bg), var(--color-status-warning-fg) 10%); }
+.erro { color: var(--color-status-error-fg); background: color-mix(in oklab, var(--color-status-error-bg), var(--color-status-error-fg) 10%); }
+
+.textos { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-2xs); }
+.titulo { font: var(--text-body-m); color: var(--color-text-secondary); }
+.naoLida { font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.texto { font: var(--text-body-s); color: var(--color-text-tertiary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* Horário à direita; o indicador de não lida fica embaixo dele, fora do ícone */
+.meta { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-xs); padding-top: var(--spacing-2xs); }
+.tempo { font: var(--text-body-xs); color: var(--color-text-tertiary); white-space: nowrap; }
+.ponto { width: 0.5rem; height: 0.5rem; border-radius: var(--radius-full); background: var(--color-action-primary); }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.esqueleto { display: flex; flex-direction: column; gap: var(--spacing-lg); padding-top: var(--spacing-lg); }
+.esqueletoLinha { display: flex; gap: var(--spacing-md); }
+.esqueletoTextos { flex: 1; display: flex; flex-direction: column; gap: var(--spacing-xs); }
+
+/* Ação da página como link, com os dois checks na frente */
+.marcarTodas { display: inline-flex; align-items: center; gap: var(--spacing-xs); min-height: 1.5rem; padding: 0; border: 0; background: none; cursor: pointer; font: var(--text-body-s); font-weight: var(--font-weight-label); color: var(--color-text-link); }
+.marcarTodas:hover:not(:disabled) { color: var(--color-text-link-hover); text-decoration: underline; }
+.marcarTodas:disabled { color: var(--color-text-disabled); cursor: not-allowed; }
+.marcarTodas:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
+
+/* Popover do sino (desktop) */
+.painel { display: flex; flex-direction: column; gap: var(--spacing-sm); width: 100%; min-width: 0; }
+.painelTopo { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); }
+.painelTitulo { margin: 0; font: var(--text-subtitle-l); color: var(--color-text-primary); }
+.painelLista { max-height: min(24rem, 60vh); overflow-x: hidden; overflow-y: auto; }
+.painelLista .grupos { padding-top: var(--spacing-xs); gap: var(--spacing-lg); }
+.verTodas { align-self: center; min-height: 2rem; padding: 0; border: 0; background: none; cursor: pointer; font: var(--text-body-s); font-weight: var(--font-weight-label); color: var(--color-text-link); }
+.verTodas:hover { color: var(--color-text-link-hover); text-decoration: underline; }
+.verTodas:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
+
+/* App: o conteúdo começa à mesma distância do cabeçalho que nas outras telas (vem do padding da página) */
+@media (max-width: 1023px) { .grupos { padding-top: 0; max-width: none; } .item { gap: var(--spacing-sm); padding: var(--spacing-sm); } .grupoTitulo { padding: 0 var(--spacing-sm); } }
+.painelLista .grupos { max-width: none; }

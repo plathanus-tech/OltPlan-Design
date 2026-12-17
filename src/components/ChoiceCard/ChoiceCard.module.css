@@ -1,0 +1,57 @@
+.fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.legend { padding: 0; margin-bottom: var(--spacing-sm); font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.list { display: flex; flex-direction: column; gap: var(--spacing-md); }
+
+.card {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--color-bg-surface);
+  border: var(--border-width-thin) solid var(--color-gray-200);
+  border-radius: var(--radius-control);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+.card:hover { border-color: var(--color-action-primary); }
+.checked { border-color: var(--color-action-primary); box-shadow: 0 0 0 var(--border-width-thin) var(--color-action-primary); background: var(--color-bg-subtle); }
+.invalid { border-color: var(--color-action-error); }
+.area { display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-md); cursor: pointer; }
+/* Conteúdo recolhível: separado por uma linha leve; o Accordion perde a própria caixa para não ficar caixa dentro de caixa */
+.details { border-top: var(--border-width-thin) solid var(--color-border-card); }
+.details > div > div { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.card:has(.input:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+
+.input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.head { display: flex; align-items: flex-start; gap: var(--spacing-sm); }
+.circle {
+  --radio-gap: 3px;
+  flex-shrink: 0; width: 18px; height: 18px; margin-top: var(--spacing-2xs);
+  border: var(--border-width-medium) solid var(--color-border-muted); border-radius: 50%; background: var(--color-bg-surface);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.checked .circle { border-color: var(--color-action-primary); background: var(--color-action-primary); box-shadow: inset 0 0 0 var(--radio-gap) var(--color-bg-surface); }
+.titles { display: flex; flex-direction: column; gap: var(--spacing-2xs); flex: 1; min-width: 0; }
+.title { font: var(--text-subtitle-l); color: var(--color-text-primary); }
+.description { font: var(--text-body-m); color: var(--color-text-tertiary); }
+.badge { flex-shrink: 0; }
+.body { display: flex; flex-direction: column; gap: var(--spacing-sm); padding-inline-start: calc(18px + var(--spacing-sm)); }
+.selo { align-self: flex-start; padding-inline-start: calc(18px + var(--spacing-sm)); font: var(--text-body-s); font-weight: var(--font-weight-label); color: var(--color-action-primary); }
+.error { margin: 0; font: var(--text-body-s); color: var(--color-action-error); }
+
+/* Seleção múltipla: caixa quadrada com marca de seleção, no lugar do círculo do rádio */
+.multiple .circle {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-control-sm); color: var(--color-on-action-primary);
+}
+.multiple.checked .circle { box-shadow: none; background: var(--color-action-primary); border-color: var(--color-action-primary); }
+
+/* Opção escolhida: a linha que separa o conteúdo recolhível ganha a cor da marca */
+.checked .details { border-top-color: color-mix(in oklab, var(--color-action-primary) 35%, var(--color-gray-200)); }
+/* Seleção múltipla: sem contorno nem fundo; a marca do check já indica a escolha */
+.multiple, .multiple:hover, .multiple.checked { border-color: transparent; box-shadow: none; background: transparent; }
+.multiple:hover { background: var(--color-bg-subtle); }
+.multiple.invalid { border-color: var(--color-action-error); }
+/* Seleção múltipla solta no Card: a opção ocupa a largura toda, alinhada ao conteúdo do Card (sem recuo próprio) */
+.multiple .area { padding-inline: 0; }
+.multiple:hover, .multiple.checked:hover { background: transparent; }
+/* Seleção múltipla: 8px entre o título do grupo e a 1ª opção, 16px entre as opções (sem recuo vertical próprio) */
+.fieldsetMultiple { gap: 0; }
+.fieldsetMultiple .legend { margin-bottom: var(--spacing-sm); }
+.multiple .area { padding-block: 0; }

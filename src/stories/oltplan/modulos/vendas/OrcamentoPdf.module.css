@@ -1,0 +1,61 @@
+/* PDF do orçamento: folha A4 (210 × 297) clara, com o azul-marinho do OltPlan como cor de apoio */
+.folha {
+  width: 100%; max-width: 52rem; margin: 0 auto; aspect-ratio: 210 / 297;
+  display: flex; flex-direction: column; gap: var(--spacing-lg);
+  padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-lg);
+  background: var(--color-bg-surface); color: var(--color-text-primary);
+  border-top: var(--spacing-xs) solid var(--color-bg-brand-strong);
+  box-shadow: var(--shadow-md);
+}
+.topo { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--spacing-lg); }
+.marca { min-width: 0; }
+.logo { display: block; height: var(--spacing-2xl); width: auto; max-width: 100%; }
+.nomeEmitente { margin: 0; font: var(--text-heading-5); color: var(--color-text-brand); }
+.identificacao { text-align: right; flex-shrink: 0; }
+.rotulo { margin: 0; font: var(--text-caption-m); text-transform: uppercase; letter-spacing: var(--text-caption-m-tracking); color: var(--color-text-tertiary); }
+.numero { margin: 0; font: var(--text-heading-5); color: var(--color-text-brand); }
+
+.datas { margin: 0; display: flex; gap: var(--spacing-xl); padding: var(--spacing-md) 0; border-block: var(--border-width-thin) solid var(--color-border-subtle); }
+.datas div { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.datas dt { font: var(--text-body-xs); color: var(--color-text-tertiary); }
+.datas dd { margin: 0; font: var(--text-body-s); font-weight: var(--font-weight-semibold); }
+
+.partes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg); }
+.parteTitulo { margin: 0 0 var(--spacing-sm); font: var(--text-caption-m); text-transform: uppercase; letter-spacing: var(--text-caption-m-tracking); color: var(--color-text-brand); }
+.parteNome { margin: 0 0 var(--spacing-xs); font: var(--text-body-m); font-weight: var(--font-weight-semibold); }
+.parteLinha { margin: 0; font: var(--text-body-s); color: var(--color-text-secondary); }
+
+.tabela { width: 100%; border-collapse: collapse; font: var(--text-body-s); }
+.tabela th { padding: var(--spacing-sm) var(--spacing-md); text-align: left; font-weight: var(--font-weight-semibold); background: var(--color-bg-brand-strong); color: var(--color-text-inverse); }
+.tabela th:first-child { border-top-left-radius: var(--radius-xs); }
+.tabela th:last-child { border-top-right-radius: var(--radius-xs); }
+.tabela td { padding: var(--spacing-md); vertical-align: top; border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.tabela .num { text-align: right; white-space: nowrap; }
+.servico { display: block; font-weight: var(--font-weight-semibold); }
+.detalhes { display: block; margin-top: var(--spacing-xs); color: var(--color-text-secondary); }
+
+.total {
+  align-self: flex-end; min-width: 50%; display: flex; justify-content: space-between; align-items: baseline; gap: var(--spacing-lg);
+  padding: var(--spacing-md); border-radius: var(--radius-xs);
+  background: var(--color-bg-brand); color: var(--color-text-brand); font: var(--text-body-s);
+}
+.total strong { font: var(--text-heading-6); }
+
+.aprovacao { padding: var(--spacing-md); border: var(--border-width-thin) solid var(--color-border-subtle); border-radius: var(--radius-xs); }
+.link { margin: var(--spacing-xs) 0 0; font: var(--text-body-s); color: var(--color-text-link); word-break: break-all; }
+
+.rodape {
+  margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-md);
+  padding-top: var(--spacing-md); border-top: var(--border-width-thin) solid var(--color-border-subtle);
+  font: var(--text-body-xs); color: var(--color-text-tertiary);
+}
+.geradoCom { display: inline-flex; align-items: center; gap: var(--spacing-xs); }
+.iconeOltplan { width: var(--spacing-md); height: var(--spacing-md); border-radius: var(--radius-xs); opacity: 0.8; }
+
+/* Celular: a folha vira coluna, sem proporção fixa */
+@media (max-width: 767px) {
+  .folha { aspect-ratio: auto; padding: var(--spacing-lg) var(--spacing-md); }
+  .partes { grid-template-columns: 1fr; }
+  .total { align-self: stretch; }
+  .tabela th, .tabela td { padding-inline: var(--spacing-sm); }
+}

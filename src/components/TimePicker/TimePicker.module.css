@@ -1,0 +1,16 @@
+/* Campo e botão: mesmo visual do DatePicker (reaproveitado por composes, sem duplicar CSS). */
+.anchor { composes: anchor from '../DatePicker/DatePicker.module.css'; }
+.inputWrap { composes: inputWrap from '../DatePicker/DatePicker.module.css'; }
+.input { composes: input from '../DatePicker/DatePicker.module.css'; }
+.inputSm { composes: inputSm from '../DatePicker/DatePicker.module.css'; }
+.trigger { composes: trigger from '../DatePicker/DatePicker.module.css'; }
+
+/* Lista: mesmo menu/opção do Dropdown (portal, posição fixa, folha inferior no mobile). */
+.backdrop { composes: backdrop from '../Dropdown/Dropdown.module.css'; }
+.menu { composes: menu from '../Dropdown/Dropdown.module.css'; }
+.menuClosing { composes: menuClosing from '../Dropdown/Dropdown.module.css'; }
+.backdropClosing { composes: backdropClosing from '../Dropdown/Dropdown.module.css'; }
+.option {
+  composes: option from '../Dropdown/Dropdown.module.css';
+  font-variant-numeric: tabular-nums;
+}

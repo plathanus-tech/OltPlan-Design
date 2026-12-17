@@ -1,0 +1,51 @@
+/* Mesmo overlay, cabeçalho, corpo e rodapé do Dialog: só muda onde o painel fica e como entra. */
+.overlay {
+  composes: overlay from '../Dialog/Dialog.module.css';
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 0;
+}
+.overlay.left { justify-content: flex-start; }
+/* Saída: overlay em fade e painel deslizando para fora, juntos (150ms) */
+.overlayClosing { composes: overlayClosing from '../Dialog/Dialog.module.css'; }
+
+.panel {
+  composes: dialog from '../Dialog/Dialog.module.css';
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  animation: drawer-in-right var(--duration-normal) var(--ease-enter);
+}
+.left .panel { animation-name: drawer-in-left; }
+.panel.panelClosing { animation: drawer-out-right var(--duration-exit) var(--ease-exit) forwards; }
+.left .panel.panelClosing { animation-name: drawer-out-left; }
+.sm { max-width: 25rem; }
+.md { max-width: 35rem; }
+.lg { max-width: 45rem; }
+
+.header { composes: header from '../Dialog/Dialog.module.css'; }
+.headings { composes: headings from '../Dialog/Dialog.module.css'; }
+.title { composes: title from '../Dialog/Dialog.module.css'; }
+.subtitle { composes: subtitle from '../Dialog/Dialog.module.css'; }
+.closeBtn { composes: closeBtn from '../Dialog/Dialog.module.css'; }
+.body { composes: body from '../Dialog/Dialog.module.css'; }
+.footer { composes: footer from '../Dialog/Dialog.module.css'; }
+
+@keyframes drawer-in-right { from { transform: translateX(100%); } }
+@keyframes drawer-in-left  { from { transform: translateX(-100%); } }
+@keyframes drawer-out-right { to { transform: translateX(100%); } }
+@keyframes drawer-out-left  { to { transform: translateX(-100%); } }
+
+/* Celular (≤ 640px, --breakpoint-sm): painel de baixo para cima, largura total, cantos de cima arredondados */
+@media (max-width: 640px) {
+  .overlay, .overlay.left { align-items: flex-end; justify-content: stretch; }
+  .panel, .left .panel {
+    max-width: none;
+    height: auto;
+    max-height: 90dvh;
+    border-start-start-radius: var(--radius-overlay);
+    border-start-end-radius: var(--radius-overlay);
+    animation: global(ds-slide-up-in) var(--duration-normal) var(--ease-enter);
+  }
+  .panel.panelClosing, .left .panel.panelClosing { animation: global(ds-slide-down-out) var(--duration-exit) var(--ease-exit) forwards; }
+}

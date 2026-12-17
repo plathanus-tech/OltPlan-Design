@@ -1,0 +1,60 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+}
+
+/* Link (itens anteriores): cor secundária + sublinhado, para parecer clicável sem depender só da cor
+   (WCAG 1.4.1). O item atual é diferente: texto escuro e em destaque, sem sublinhado, não clicável. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  font: var(--text-body-s);
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  border-radius: var(--radius-control-sm);
+  transition: color var(--transition-fast);
+}
+.link:hover {
+  color: var(--color-text-primary);
+}
+.link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Separador chevron — embutido dentro de cada link */
+.sep {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-tertiary);
+  margin: 0 var(--spacing-2xs);
+  flex-shrink: 0;
+}
+
+/* Item atual (último): é a página em que o usuário está — não é link, então fica neutro e em destaque */
+.current {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font: var(--text-body-s);
+  font-weight: var(--font-weight-heading);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-primary);
+}

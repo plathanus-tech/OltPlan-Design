@@ -1,0 +1,86 @@
+.accordion { width: 100%; display: flex; flex-direction: column; gap: var(--spacing-sm); }
+
+.item {
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.heading { margin: 0; font-size: inherit; }
+
+.trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  background: none;
+  border: none;
+  cursor: pointer;
+  
+  font: var(--text-body-m); font-family: var(--font-display);
+  font-weight: var(--font-weight-heading);
+  color: var(--color-text-primary);
+  text-align: left;
+  transition: background-color var(--transition-fast);
+  gap: var(--spacing-sm);
+}
+.trigger:hover { background: var(--color-bg-subtle); }
+.trigger:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+.chevron {
+  display: flex;
+  flex-shrink: 0;
+  transition: transform var(--transition-normal);
+  color: var(--color-text-tertiary);
+}
+.open > .heading .chevron { transform: rotate(180deg); }
+
+.heads { display: flex; flex-direction: column; gap: var(--spacing-2xs); min-width: 0; }
+.subtitle {  font: var(--text-body-xs); font-family: var(--font-body); font-weight: var(--font-weight-body); color: var(--color-text-tertiary); overflow-wrap: anywhere; }
+
+.end { display: flex; align-items: center; flex-shrink: 0; gap: var(--spacing-sm); margin-left: var(--spacing-md); }
+.meta { display: inline-flex; align-items: center; gap: var(--spacing-xs);  font: var(--text-body-xs); font-family: var(--font-body); font-weight: var(--font-weight-body); color: var(--color-text-tertiary); white-space: nowrap; }
+
+/* Fechado: visibility:hidden tira o conteúdo da ordem de tabulação e dos leitores de tela */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  /* visibility é discreta: durante a transição fica visível nos dois sentidos, então o conteúdo aparece já no
+     início ao abrir e só some no fim ao fechar. (Antes era `visibility 0s linear <token>`, que junta duas curvas
+     de tempo; o navegador descartava a regra inteira e a altura não animava.) */
+  transition: grid-template-rows var(--transition-normal), visibility var(--transition-normal);
+}
+/* Só o item aberto (`>`), para o Accordion funcionar também dentro do conteúdo de outro Accordion */
+.open > .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.panelInner { overflow: hidden; min-height: 0; }
+
+/* Fade do conteúdo: ao abrir, aparece logo depois de a altura começar a crescer; ao fechar, some rápido
+   (antes de a altura terminar de recolher). Com movimento reduzido, o global zera as durações. */
+.content {
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  padding: 0 var(--spacing-md) var(--spacing-md);
+  font: var(--text-body-m);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+.open > .panel > .panelInner > .content { opacity: 1; transition: opacity var(--transition-normal) var(--delay-content); }
+
+/* plain: sem cartão. Título e seta lado a lado; o conteúdo entra sem recuo lateral */
+.plain { gap: var(--spacing-xs); }
+.plain .item { border: none; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.plain .trigger { width: auto; justify-content: flex-start; padding: var(--spacing-xs) 0; font: var(--text-body-s); font-family: var(--font-display); font-weight: var(--font-weight-label); color: var(--color-text-secondary); }
+.plain .trigger:hover { background: none; color: var(--color-text-primary); }
+.plain .trigger:focus-visible { outline-offset: var(--spacing-2xs); border-radius: var(--radius-control); }
+.plain .end { margin-left: 0; }
+.plain .content { padding: 0 0 var(--spacing-sm); }

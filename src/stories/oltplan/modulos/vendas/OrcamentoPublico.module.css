@@ -1,0 +1,36 @@
+/* Página pública do orçamento: sem menu do app, layout simples e centralizado. Só tokens. */
+.pagina { min-height: 100dvh; display: flex; flex-direction: column; background: var(--color-bg-default); }
+.topo { background: var(--color-bg-surface); border-bottom: var(--border-width-thin) solid var(--color-border-card); }
+.topoConteudo { max-width: 40rem; margin: 0 auto; padding: var(--spacing-md); }
+.principal { flex: 1; width: 100%; max-width: 40rem; margin: 0 auto; padding: var(--spacing-lg) var(--spacing-md) var(--spacing-2xl); display: flex; flex-direction: column; gap: var(--spacing-lg); }
+@media (min-width: 768px) { .principal { padding-top: var(--spacing-xl); } }
+.titulo { margin: 0; font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); color: var(--color-text-primary); }
+.apoio { margin: var(--spacing-sm) 0 0; font: var(--text-body-m); color: var(--color-text-tertiary); }
+.cartao { background: var(--color-bg-surface); border: var(--border-width-thin) solid var(--color-border-card); border-radius: var(--radius-card); padding: var(--spacing-lg); display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.secao { margin: 0; font: var(--text-subtitle-xl); letter-spacing: var(--text-subtitle-xl-tracking); color: var(--color-text-primary); }
+.secaoSeguinte { margin-top: var(--spacing-md); }
+.itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.item { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--spacing-md); padding: var(--spacing-md) 0; border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.item:first-child { padding-top: var(--spacing-sm); }
+.itemNome { margin: 0; font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); overflow-wrap: anywhere; }
+.itemMeta { margin: var(--spacing-2xs) 0 0; font: var(--text-body-s); color: var(--color-text-tertiary); overflow-wrap: anywhere; }
+.itemValor { margin: 0; font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); white-space: nowrap; }
+.total { display: flex; justify-content: space-between; align-items: baseline; gap: var(--spacing-md); padding-top: var(--spacing-sm); font: var(--text-body-m); color: var(--color-text-secondary); }
+.totalValor { font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--color-text-primary); }
+.acoes { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.acoes > * { width: 100%; }
+@media (min-width: 640px) { .acoes { flex-direction: row; } .acoes > * { flex: 1; } }
+.rodape { padding: var(--spacing-lg) var(--spacing-md); text-align: center; font: var(--text-body-s); color: var(--color-text-tertiary); }
+
+/* Descrição do serviço dentro do "Ver detalhes" */
+.itemDetalhes { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+
+/* Marca de quem emite: logotipo enviado em Minha empresa; sem ele, entra o nome */
+.logo { display: block; height: var(--spacing-2xl); width: auto; max-width: 100%; }
+.nomeEmitente { margin: 0; font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--color-text-primary); }
+
+/* Contato da empresa na tela "Link não disponível" */
+.contato { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-md); }
+.contatoDados { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--spacing-md); font: var(--text-body-m); color: var(--color-text-secondary); }
+.contatoDados a { color: var(--color-text-link); text-decoration: underline; border-radius: var(--radius-control-sm); }
+@media (max-width: 767px) { .contato > button { width: 100%; } }

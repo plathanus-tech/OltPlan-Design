@@ -1,0 +1,64 @@
+.wrapper {
+  --toggle-w: 44px;
+  --toggle-h: 24px;
+  --toggle-thumb: 18px;
+  --toggle-stretch: 4px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  user-select: none;
+}
+.wrapper.sm { --toggle-w: 36px; --toggle-h: 20px; --toggle-thumb: 14px; min-height: 24px; }
+.wrapper.disabled { cursor: not-allowed; }
+.disabled .track,
+.disabled.checked .track { background: var(--color-status-disabled-bg); }
+.disabled .thumb { background: var(--color-status-disabled-fg); }
+.disabled .label { color: var(--color-text-disabled); }
+
+.input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+.track {
+  position: relative;
+  width: var(--toggle-w); height: var(--toggle-h);
+  background: var(--color-toggle-off);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition-normal);   /* no mesmo ritmo da bolinha */
+  flex-shrink: 0;
+}
+.checked .track { background: var(--color-action-primary); }
+
+.thumb {
+  position: absolute;
+  top: calc((var(--toggle-h) - var(--toggle-thumb)) / 2);
+  left: calc((var(--toggle-h) - var(--toggle-thumb)) / 2);
+  width: var(--toggle-thumb); height: var(--toggle-thumb);
+  background: var(--color-gray-white);
+  border-radius: 50%;
+  box-shadow: var(--shadow-xs);
+  /* Desliza com um leve balanço no fim (como uma mola); a largura muda ao pressionar */
+  transition:
+    transform var(--duration-normal) var(--ease-spring),
+    width var(--transition-fast);
+}
+.checked .thumb { transform: translateX(calc(var(--toggle-w) - var(--toggle-h))); }
+
+/* Pressionado: a bolinha se estica na direção para onde vai (resposta ao toque). Ligado, ela cresce para a
+   esquerda: o deslocamento desconta o que esticou, para a borda direita ficar no lugar. */
+.wrapper:not(.disabled):active .thumb { width: calc(var(--toggle-thumb) + var(--toggle-stretch)); }
+.checked:not(.disabled):active .thumb {
+  transform: translateX(calc(var(--toggle-w) - var(--toggle-h) - var(--toggle-stretch)));
+}
+
+.label {
+  font: var(--text-body-m);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-snug);
+  color: var(--color-text-primary);
+}
+
+.wrapper:has(input:focus-visible) .track {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}

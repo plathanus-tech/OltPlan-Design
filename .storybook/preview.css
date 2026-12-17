@@ -1,0 +1,15 @@
+/* Exemplos na página Docs: o quadro de cada story usa o fundo de página do tema (claro ou escuro),
+   para o contraste do componente ser avaliado contra o fundo real. Só afeta o Storybook. */
+.docs-story,
+.docs-story > div:first-child {
+  background: var(--color-bg-default);
+  color: var(--color-text-primary);
+}
+/* Barra de zoom acima do exemplo acompanha o tema (no escuro, sem a faixa branca) */
+[data-theme="dark"] .sbdocs-preview { border-color: var(--color-border-subtle); }
+[data-theme="dark"] .sbdocs-preview > .sb-bar {
+  background: var(--color-bg-subtle);
+  border-color: var(--color-border-subtle);
+  box-shadow: none;
+}
+[data-theme="dark"] .sbdocs-preview > .sb-bar button { color: var(--color-text-secondary); }

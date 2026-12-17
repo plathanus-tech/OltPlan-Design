@@ -1,0 +1,192 @@
+/* Financeiro (notas, faturamento, débitos): só layout, com tokens. */
+.coluna { display: flex; flex-direction: column; gap: var(--spacing-lg); max-width: 40rem; }
+.larga { display: flex; flex-direction: column; gap: var(--spacing-lg); }
+.secao { margin: 0; font: var(--text-subtitle-xl); letter-spacing: var(--text-subtitle-xl-tracking); color: var(--color-text-primary); }
+.secao:focus-visible, .secaoCard:focus-visible { outline: 2px solid var(--color-action-primary); outline-offset: var(--spacing-2xs); }
+.secaoCard { font: inherit; letter-spacing: inherit; }
+.apoio { margin: var(--spacing-sm) 0 0; font: var(--text-body-m); color: var(--color-text-tertiary); }
+.motivo { margin: 0; font: var(--text-body-m); color: var(--color-text-primary); overflow-wrap: anywhere; }
+
+/* Ações: no celular o botão principal fica em cima, em largura total */
+.acoes { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--spacing-sm); }
+.acoes > :first-child { margin-right: 0; }
+.acoesCentro { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-sm); }
+@media (max-width: 1023px) {
+  .acoes { flex-direction: column-reverse; gap: var(--spacing-md); }
+  .acoes > * { width: 100%; }
+  .acoes > :first-child { margin-right: 0; }
+  .acoesCentro { flex-direction: column; width: 100%; gap: var(--spacing-md); }
+  .acoesCentro > * { width: 100%; }
+}
+
+/* Lista "rótulo: valor" */
+.resumo { margin: 0; display: grid; gap: var(--spacing-sm); font: var(--text-body-m); }
+.resumo > div { display: flex; justify-content: space-between; gap: var(--spacing-md); }
+.resumo dt { color: var(--color-text-tertiary); }
+.resumo dd { margin: 0; text-align: right; color: var(--color-text-primary); overflow-wrap: anywhere; }
+
+/* Faturamento */
+.indicadores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-md); margin-top: var(--spacing-md); }
+.indicador { display: flex; flex-direction: column; gap: var(--spacing-2xs); }
+.indicador dt { font: var(--text-body-s); color: var(--color-text-tertiary); }
+.indicador dd { margin: 0; font: var(--text-subtitle-l); letter-spacing: var(--text-subtitle-l-tracking); color: var(--color-text-primary); }
+@media (max-width: 1023px) { .indicadores { grid-template-columns: minmax(0, 1fr); } }
+
+/* Débitos */
+.orgaos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-md); }
+.orgaos > * { min-width: 0; }
+@media (max-width: 1023px) { .orgaos { grid-template-columns: minmax(0, 1fr); } }
+.orgao { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.orgao p { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.consultaMeta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-md); }
+.consultaMeta p { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+@media (max-width: 1023px) { .consultaMeta > button { width: 100%; } }
+
+/* Arquivos da nota: três ações lado a lado, cada uma com o desenho do que faz */
+.arquivos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-sm); }
+.arquivo {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-sm);
+  min-height: 6rem; padding: var(--spacing-md) var(--spacing-sm); text-align: center;
+  font: var(--text-body-s); font-weight: var(--font-weight-label); color: var(--color-text-primary);
+  background: var(--color-bg-surface); border: var(--border-width-thin) solid var(--color-border-card); border-radius: var(--radius-card);
+  cursor: pointer; transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+.arquivo svg { color: var(--color-action-primary); }
+/* Celular: o rótulo menor cabe inteiro em cada bloco (ex.: "Compartilhar PDF") */
+@media (max-width: 1023px) {
+  .arquivo { font: var(--text-body-xs); font-weight: var(--font-weight-label); padding: var(--spacing-md) var(--spacing-xs); gap: var(--spacing-xs); overflow-wrap: anywhere; }
+}
+.arquivo:hover { border-color: var(--color-action-primary); background: var(--color-bg-subtle); }
+.arquivo:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+
+/* Etapas no desktop: Cancelar/Voltar numa ponta, Continuar na outra */
+@media (min-width: 1024px) {
+  .acoesEtapas { justify-content: space-between; }
+  .acoesEtapas > :last-child { margin-left: auto; }
+}
+
+/* Serviços de uma nota com mais de um serviço */
+.servicosNota { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--spacing-md); font: var(--text-body-m); }
+.servicosNota li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.servicosNota li:last-child { padding-bottom: 0; border-bottom: 0; }
+.servicosNota span { display: grid; gap: var(--spacing-2xs); color: var(--color-text-primary); }
+.servicosNota small { font: var(--text-body-s); color: var(--color-text-tertiary); }
+.servicosNota strong { font: var(--text-subtitle-m); color: var(--color-text-primary); white-space: nowrap; }
+
+/* Nota emitida: cabeçalho de comprovante + dados + ações em dois níveis */
+.comprovante { background: var(--color-bg-surface); border: var(--border-width-thin) solid var(--color-border-card); border-radius: var(--radius-card); padding: var(--spacing-lg); display: flex; flex-direction: column; gap: var(--spacing-lg); }
+.comprovanteTopo { display: flex; align-items: flex-start; gap: var(--spacing-md); padding-bottom: var(--spacing-lg); border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.comprovanteIcone { flex-shrink: 0; display: inline-flex; color: var(--color-text-success); }
+.comprovanteTitulo { margin: 0; font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--color-text-primary); }
+.comprovanteTitulo:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-control); }
+.comprovanteApoio { margin: var(--spacing-xs) 0 0; font: var(--text-body-s); color: var(--color-text-tertiary); }
+.comprovanteDados { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md) var(--spacing-lg); font: var(--text-body-m); }
+.comprovanteDados > div { display: grid; gap: var(--spacing-2xs); align-content: start; min-width: 0; }
+.comprovanteDados dt { font: var(--text-body-s); color: var(--color-text-tertiary); }
+.comprovanteDados dd { margin: 0; color: var(--color-text-primary); overflow-wrap: anywhere; }
+.comprovanteCheia { grid-column: 1 / -1; }
+.comprovanteValor { font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); }
+.acoesNota { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.acoesNotaPrincipais, .acoesNotaApoio { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
+@media (max-width: 1023px) {
+  .comprovante { padding: var(--spacing-md); }
+  .acoesNotaPrincipais > *, .acoesNotaApoio > * { flex: 1 1 100%; }
+}
+
+/* Falha na emissão: ícone, título e apoio centralizados; o motivo da prefeitura vai menor, abaixo */
+.falha { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm); text-align: center; }
+.falha .secao, .falha .apoio { margin: 0; }
+.acoesFalha { display: flex; justify-content: center; gap: var(--spacing-sm); }
+@media (max-width: 1023px) { .acoesFalha { flex-direction: column-reverse; } .acoesFalha > * { width: 100%; } }
+.falhaIcone { display: inline-flex; color: var(--color-status-error-fg); }
+.falhaMotivo { margin: var(--spacing-sm) 0 0; padding-top: var(--spacing-md); width: 100%; border-top: var(--border-width-thin) solid var(--color-border-subtle); text-align: left; font: var(--text-body-s); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.falhaMotivo strong { font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+
+/* Situação da nota no extrato: ícone + texto, como no cartão do Início */
+.nfLinha { display: inline-flex; align-items: center; gap: var(--spacing-xs); color: var(--color-text-secondary); }
+.nfLinha svg { flex-shrink: 0; color: var(--color-text-tertiary); }
+.metaCheia { grid-column: 1 / -1; }
+
+/* Atalho de ajuda logo abaixo de um campo: alinha o texto do botão com o campo */
+
+.codigosServicos { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.codigosTitulo { margin: 0; font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.codigosServicos dd { white-space: nowrap; }
+
+/* Assistente identificando o código de tributação */
+
+/* Nota nova: emissão completa (campos extras agrupados sob o tipo de emissão) */
+.completa { display: flex; flex-direction: column; gap: var(--spacing-md); padding-top: var(--spacing-md); border-top: var(--border-width-thin) solid var(--color-border-subtle); }
+.grupoCampos { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.grupoTopo { display: flex; align-items: center; gap: var(--spacing-2xs); }
+.ajuda { display: flex; flex-direction: column; gap: var(--spacing-sm); font: var(--text-body-m); color: var(--color-text-secondary); }
+.ajuda p { margin: 0; }
+.ajuda ul { margin: 0; padding-left: var(--spacing-lg); display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.grupoTitulos { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.grupoTitulos .apoio { margin: 0; }
+.municipio { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--spacing-md); align-items: start; }
+@media (max-width: 1023px) { .municipio { grid-template-columns: minmax(0, 1fr); } }
+
+/* Dados da inscrição em Dívida Ativa (cartão da PGFN) */
+.inscricao { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.inscricaoTitulo { margin: 0; font: var(--text-heading-6); color: var(--color-text-primary); }
+.inscricaoDados { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-md); }
+.inscricaoDados > div { display: flex; flex-direction: column; gap: var(--spacing-xs); min-width: 0; }
+.inscricaoDados dt { font: var(--text-subtitle-s); color: var(--color-text-primary); }
+.inscricaoDados dd { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.inscricaoInteira { grid-column: 1 / -1; }
+@media (max-width: 1023px) { .inscricaoDados { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1023px) { .inscricaoDados { grid-template-columns: minmax(0, 1fr); } }
+.debitos { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.detalheDebito { display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-md); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card); }
+.debitoTopo { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); }
+.saldo { display: flex; flex-direction: column; gap: var(--spacing-2xs); }
+.saldoRotulo { font: var(--text-body-s); color: var(--color-text-secondary); }
+.saldoValor { font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); color: var(--color-text-primary); } /* mesmo tamanho do valor do cartão Faturamento no Início */
+
+/* Previsão até dezembro (Faturamento) */
+.projecao { display: flex; flex-direction: column; gap: var(--spacing-md); margin-top: calc(var(--spacing-xs) * -3); } /* mesma distância do título que os outros cartões */
+.projecaoResumo { margin: 0; font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--color-text-primary); }
+.projecaoNota { margin: 0; font: var(--text-caption-m); color: var(--color-text-tertiary); }
+.grafico { margin: 0; display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.graficoArea { position: relative; height: 14rem; border-left: var(--border-width-thin) solid var(--color-border-subtle); border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.graficoSvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.linhaReal, .linhaPrevisao, .linhaLimite { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.linhaReal { stroke: var(--color-brand-700); stroke-width: 3; }
+.linhaPrevisao { stroke: var(--color-brand-400); stroke-width: 3; stroke-dasharray: 6 6; }
+.linhaLimite { stroke: var(--color-gray-500); stroke-width: 2; stroke-dasharray: 2 4; }
+.rotuloLimite { position: absolute; left: var(--spacing-xs); transform: translateY(calc(-100% - var(--spacing-2xs))); font: var(--text-caption-m); color: var(--color-text-secondary); background: var(--color-bg-surface); padding: 0 var(--spacing-xs); border-radius: var(--radius-xs); }
+.ponto { position: absolute; width: var(--spacing-md); height: var(--spacing-md); margin: calc(var(--spacing-sm) * -1) 0 0 calc(var(--spacing-sm) * -1); border-radius: var(--radius-pill); background: var(--color-bg-surface); border: var(--border-width-thick, 2px) solid var(--color-brand-700); }
+.pontoAlerta { border-color: var(--color-text-error); }
+.eixo { display: flex; justify-content: space-between; font: var(--text-caption-m); color: var(--color-text-tertiary); }
+.legenda { display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-lg); font: var(--text-body-s); color: var(--color-text-secondary); }
+.legendaItem { display: inline-flex; align-items: center; gap: var(--spacing-sm); }
+.amostra { width: var(--spacing-lg); height: 0; border-top: 3px solid var(--color-brand-700); }
+.amostraPrevisao { border-top-style: dashed; border-top-color: var(--color-brand-400); }
+@media (max-width: 1023px) { .graficoArea { height: 11rem; } .eixoSecundario { visibility: hidden; } }
+
+/* Versão do celular forçada (o site mostra os elementos do app como aparecem no celular, mesmo em tela larga) */
+.versaoCelular .inscricaoDados { grid-template-columns: minmax(0, 1fr); }
+.versaoCelular .graficoArea { height: 11rem; }
+.versaoCelular .eixoSecundario { visibility: hidden; }
+.versaoCelular .projecaoResumo { font: var(--text-subtitle-xl); font-weight: var(--font-weight-heading); letter-spacing: var(--text-subtitle-xl-tracking); }
+
+/* DCTFWeb: detalhe em seções separadas por linha fina (sem um cartão para cada informação) */
+.detalheDctf { display: flex; flex-direction: column; gap: var(--spacing-lg); max-width: 56rem; }
+.secaoDetalhe { display: flex; flex-direction: column; gap: var(--spacing-md); padding-top: var(--spacing-lg); border-top: var(--border-width-thin) solid var(--color-border-subtle); }
+.secaoDetalhe > .apoio, .secaoDetalhe > .secao { margin: 0; }
+.totais { margin-top: var(--spacing-sm); }
+.totalFinal { padding-top: var(--spacing-sm); border-top: var(--border-width-thin) solid var(--color-border-subtle); font-weight: var(--font-weight-label); }
+.totalFinal dt { color: var(--color-text-primary); }
+.dialogoCorpo { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.dialogoCorpo > p { margin: 0; }
+
+/* Detalhe da DCTFWeb: mesmo desenho dos outros detalhes (Cards, dados em grade) */
+.cartaoCorpo { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.cartaoCorpo > .apoio { margin: 0; }
+.dadosDecl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-md); margin: 0; }
+.dadosDecl > div { display: flex; flex-direction: column; gap: var(--spacing-2xs); min-width: 0; align-items: flex-start; }
+.dadosDecl dt { font: var(--text-body-s); color: var(--color-text-tertiary); }
+.dadosDecl dd { margin: 0; font: var(--text-body-m); color: var(--color-text-primary); overflow-wrap: anywhere; }
+@media (max-width: 1023px) { .dadosDecl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479px) { .dadosDecl { grid-template-columns: minmax(0, 1fr); } }

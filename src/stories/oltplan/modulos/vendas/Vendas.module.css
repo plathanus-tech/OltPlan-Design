@@ -1,0 +1,147 @@
+/* Módulo Vendas: só layout, com tokens. */
+.coluna { display: flex; flex-direction: column; gap: var(--spacing-xl); max-width: 40rem; width: 100%; }
+.larga { max-width: 56rem; }
+.secao { margin: 0; font: var(--text-subtitle-xl); letter-spacing: var(--text-subtitle-xl-tracking); color: var(--color-text-primary); }
+/* Título da etapa do formulário: heading 6 */
+.secaoEtapa { margin: 0; font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--color-text-primary); }
+.secaoApoio { margin: calc(var(--spacing-xs) * -1) 0 0; font: var(--text-body-m); color: var(--color-text-tertiary); }
+.bloco { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.grupo { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.legenda { padding: 0; margin-bottom: var(--spacing-xs); font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.nascimento { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.4fr); gap: var(--spacing-sm); }
+.erroGrupo { margin: 0; font: var(--text-body-s); color: var(--color-action-error); }
+.linha2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }
+@media (max-width: 1023px) { .linha2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Botões: no celular, o principal em largura total e primeiro */
+.acoes { display: flex; justify-content: flex-start; gap: var(--spacing-sm); flex-wrap: wrap; }
+@media (max-width: 1023px) {
+  .acoes { flex-direction: column-reverse; gap: var(--spacing-md); }
+  .acoes > * { width: 100%; }
+}
+.acoesDireita { display: flex; justify-content: flex-start; gap: var(--spacing-sm); flex-wrap: wrap; }
+@media (max-width: 1023px) {
+  .acoesDireita { flex-direction: column-reverse; gap: var(--spacing-md); }
+  .acoesDireita > * { width: 100%; }
+}
+
+/* Lista de dados "rótulo: valor" */
+.dados { margin: 0; display: grid; gap: var(--spacing-md); font: var(--text-body-m); }
+.dados > div { display: grid; gap: var(--spacing-2xs); }
+.dados dt { font: var(--text-body-s); color: var(--color-text-tertiary); }
+.dados dd { margin: 0; color: var(--color-text-primary); overflow-wrap: anywhere; }
+@media (min-width: 1024px) {
+  .dados { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.cheia { grid-column: 1 / -1; }
+
+/* Totais */
+.total { display: flex; justify-content: space-between; align-items: baseline; gap: var(--spacing-md); }
+.totalRotulo { font: var(--text-body-m); color: var(--color-text-secondary); }
+.totalValor { font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--color-text-primary); }
+
+/* Linhas de serviço do orçamento */
+.linhasServ { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.linhaServ { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.linhaTopo { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-sm); }
+.linhaTitulo { margin: 0; font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.valoresLinha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--spacing-sm); }
+.subtotal { display: flex; justify-content: space-between; gap: var(--spacing-md); font: var(--text-body-m); color: var(--color-text-secondary); }
+.subtotal strong { font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+
+/* Link do orçamento */
+.linkLinha { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.passos { margin: 0; padding-left: var(--spacing-lg); display: flex; flex-direction: column; gap: var(--spacing-xs); font: var(--text-body-m); color: var(--color-text-secondary); }
+
+/* Sucesso */
+.sucessoIcone { display: inline-flex; color: var(--color-status-success-fg); }
+
+/* Histórico de status */
+.historico { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.evento { position: relative; display: grid; grid-template-columns: var(--spacing-xl) minmax(0, 1fr); gap: var(--spacing-sm); padding-bottom: var(--spacing-lg); }
+.evento:last-child { padding-bottom: 0; }
+.evento:not(:last-child)::before {
+  content: ''; position: absolute; left: calc(var(--spacing-md)); top: var(--spacing-xl); bottom: 0; width: var(--border-width-thin);
+  background: var(--color-border-muted);
+}
+.eventoIcone { display: inline-flex; align-items: center; justify-content: center; width: var(--spacing-xl); height: var(--spacing-xl); border-radius: var(--radius-full); background: var(--color-bg-subtle); color: var(--color-text-secondary); }
+.eventoTitulo { margin: 0; font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.eventoMeta { margin: 0; font: var(--text-body-s); color: var(--color-text-tertiary); }
+.eventoDetalhe { margin: var(--spacing-2xs) 0 0; font: var(--text-body-s); color: var(--color-text-secondary); }
+
+.cabecalhoStatus { display: flex; align-items: center; gap: var(--spacing-sm); flex-wrap: wrap; }
+.pilha { display: flex; flex-direction: column; gap: var(--spacing-lg); }
+.centro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-md); }
+
+/* Ação em forma de link (ghost) alinhada à esquerda, sem esticar na largura */
+.linkAcao { align-self: flex-start; margin-inline-start: calc(var(--spacing-md) * -1); }
+
+
+/* Serviços do orçamento: lista num card só, com o total embaixo (como um resumo de compra) */
+.itens { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.item { display: flex; justify-content: space-between; align-items: baseline; gap: var(--spacing-md); padding: var(--spacing-md) 0; border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.item:first-child { padding-top: 0; }
+.itemTextos { display: flex; flex-direction: column; gap: var(--spacing-2xs); min-width: 0; }
+.itemNome { font: var(--text-body-m); color: var(--color-text-primary); }
+.itemDetalhe { font: var(--text-body-s); color: var(--color-text-secondary); }
+.itemTotal { font: var(--text-body-m); color: var(--color-text-primary); white-space: nowrap; }
+.itens + .total { padding-top: var(--spacing-md); }
+
+/* Link do orçamento: campo + botão Copiar lado a lado, com retorno ao copiar */
+.linkLinha { flex-direction: row; align-items: flex-end; }
+.linkCampo { flex: 1; min-width: 0; }
+.copiarIcone { display: inline-flex; animation: copiado-pop var(--duration-normal) var(--ease-standard); }
+@keyframes copiado-pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .copiarIcone { animation: none; } }
+.srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* Celular: o campo ganha espaço e o botão fica só com o ícone (o texto segue para leitor de tela) */
+@media (max-width: 1023px) {
+  .copiarTexto { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+}
+.linhaServSeparada { padding-top: var(--spacing-lg); border-top: var(--border-width-thin, 1px) solid var(--color-border-default); }
+.linhaServSeparada:first-child { padding-top: 0; border-top: 0; }
+
+/* Etapas no desktop: Cancelar/Voltar numa ponta, Continuar na outra */
+@media (min-width: 1024px) {
+  .acoesEtapas { justify-content: space-between; }
+  .acoesEtapas > :last-child { margin-left: auto; }
+}
+
+/* "(opcional)" no título do bloco: menor e mais claro que o título */
+.secaoOpcional { margin-left: var(--spacing-xs); font: var(--text-body-s); letter-spacing: normal; color: var(--color-text-tertiary); }
+/* Tags lado a lado no cartão de lista */
+.tagsLinha { display: inline-flex; flex-wrap: wrap; gap: var(--spacing-xs); }
+
+
+/* Resumo: mesma distância título → conteúdo dos cartões do início */
+.resumoColado { margin-top: calc(var(--spacing-xs) * -3); }
+
+/* Último bloco de um painel lateral: folga embaixo, para o último campo não colar nas ações */
+.blocoFinal { padding-bottom: var(--spacing-xl); }
+
+/* Etapa de envio: resumo de para onde vai o link, com atalho para alterar na etapa do cliente */
+.contatoEnvio { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.contatoEnvioTexto { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.contatoEnvioTexto strong { font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.contatoEnvioErro { margin: 0; font: var(--text-body-s); color: var(--color-status-error-fg); }
+
+/* Subtítulo de um bloco: 8px do título, como o subtítulo das páginas */
+.apoioProximo { margin-top: calc(var(--spacing-xs) * -3); }
+/* Resumo em linhas (rótulo à esquerda, valor à direita), igual aos outros resumos */
+.resumoLinhas { margin: 0; display: grid; gap: var(--spacing-sm); font: var(--text-body-m); }
+.resumoLinhas > div { display: flex; justify-content: space-between; gap: var(--spacing-md); }
+.resumoLinhas dt { color: var(--color-text-tertiary); }
+.resumoLinhas dd { margin: 0; text-align: right; color: var(--color-text-primary); overflow-wrap: anywhere; }
+.resumoLinhas.resumoColado { margin-top: calc(var(--spacing-xs) * -3); }
+
+/* Compartilhar pelo WhatsApp: bloco menor dentro do card do link */
+.whats { display: flex; flex-direction: column; gap: var(--spacing-xs); padding-top: var(--spacing-md); border-top: var(--border-width-thin) solid var(--color-border-subtle); }
+.whatsTitulo { margin: 0; font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.whatsApoio { margin: 0; font: var(--text-body-s); color: var(--color-text-secondary); }
+.whatsAcao { display: flex; padding-top: var(--spacing-sm); }
+@media (max-width: 1023px) { .whatsAcao > * { flex: 1; } }
+
+/* Assistente identificando o código de tributação (emitir nota a partir do orçamento) */
+
+/* Link de texto sob um campo: no desktop o texto fica alinhado à borda dos campos (o botão tem respiro lateral) */
+@media (min-width: 1024px) { .linkEsq { margin-inline-start: calc(var(--control-padding-x-sm) * -1); } }

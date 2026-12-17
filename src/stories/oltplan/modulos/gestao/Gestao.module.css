@@ -1,0 +1,369 @@
+/* Gestão (folha, assinatura, empresa, certificado): só layout, com tokens. Mobile primeiro. */
+.coluna { display: flex; flex-direction: column; gap: var(--spacing-lg); max-width: 40rem; }
+.colunaLarga { display: flex; flex-direction: column; gap: var(--spacing-lg); }
+
+.secao { margin: 0; font: var(--text-subtitle-xl); letter-spacing: var(--text-subtitle-xl-tracking); color: var(--color-text-primary); }
+.secaoApoio { margin: var(--spacing-2xs) 0 0; font: var(--text-body-m); color: var(--color-text-tertiary); }
+.cabecaSecao { display: flex; flex-direction: column; gap: var(--spacing-2xs); }
+
+.grupo { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.legenda { padding: 0; margin-bottom: var(--spacing-xs); font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.nascimento { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.4fr); gap: var(--spacing-sm); }
+.erroGrupo { margin: 0; font: var(--text-body-s); color: var(--color-action-error); }
+.linha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }
+@media (max-width: 1023px) { .linha { grid-template-columns: minmax(0, 1fr); } }
+
+.acoes { display: flex; justify-content: flex-start; gap: var(--spacing-sm); flex-wrap: wrap; }
+.acoesFim { display: flex; justify-content: flex-start; gap: var(--spacing-sm); flex-wrap: wrap; }
+@media (max-width: 1023px) {
+  .acoes, .acoesFim { flex-direction: column-reverse; gap: var(--spacing-md); }
+  .acoes > *, .acoesFim > * { width: 100%; }
+}
+.acoesLargas > * { width: 100%; }
+
+/* Resumos em "rótulo: valor" */
+.dados { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md) var(--spacing-lg); }
+@media (max-width: 1023px) { .dados { grid-template-columns: minmax(0, 1fr); } }
+.dados .inteira { grid-column: 1 / -1; }
+.dados dt { font: var(--text-body-s); color: var(--color-text-tertiary); }
+.dados dd { margin: var(--spacing-2xs) 0 0; font: var(--text-body-m); color: var(--color-text-primary); overflow-wrap: anywhere; }
+.destaque { margin: 0; font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); color: var(--color-text-primary); }
+@media (max-width: 1023px) { .destaque { font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); } }
+
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-md); }
+@media (max-width: 1023px) { .kpis { grid-template-columns: minmax(0, 1fr); } }
+.kpi { display: flex; flex-direction: column; gap: var(--spacing-2xs); }
+.kpiRotulo { font: var(--text-body-s); color: var(--color-text-tertiary); }
+
+.topoCartao { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); flex-wrap: wrap; }
+.estado { margin-bottom: var(--spacing-md); }
+
+/* Listas de cartões (guias, parceiros) */
+.lista { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--spacing-md); }
+.itemLinha { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); flex-wrap: wrap; }
+.itemTexto { display: flex; flex-direction: column; gap: var(--spacing-2xs); min-width: 0; flex: 1 1 14rem; }
+.itemTitulo { margin: 0; font: var(--text-subtitle-m, var(--text-body-m)); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.itemApoio { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.itemMeta { margin: 0; font: var(--text-body-s); color: var(--color-text-tertiary); }
+.itemAcao { flex: 0 0 auto; }
+@media (max-width: 1023px) { .itemAcao, .itemAcao > * { width: 100%; } }
+.link { color: var(--color-text-link, var(--color-text-brand)); }
+
+.parceiro { display: flex; gap: var(--spacing-md); align-items: flex-start; }
+.parceiroCorpo { display: flex; flex-direction: column; gap: var(--spacing-xs); min-width: 0; flex: 1; }
+.contatos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--spacing-2xs); font: var(--text-body-m); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+
+/* Assinatura: cálculo em linguagem simples */
+.calculo { margin: 0; display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.calculo > div { display: flex; justify-content: space-between; gap: var(--spacing-md); font: var(--text-body-m); color: var(--color-text-secondary); }
+.calculo dt { flex: 1 1 auto; }
+.calculo dd { margin: 0; flex: 0 0 auto; text-align: right; color: var(--color-text-primary); }
+.calculoTotal { padding-top: var(--spacing-sm); border-top: 1px solid var(--color-border-card); font-weight: var(--font-weight-label); }
+.calculoTotal dt, .calculoTotal dd { color: var(--color-text-primary); }
+.explicacao { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.beneficios { margin: 0; padding-left: var(--spacing-lg); font: var(--text-body-m); color: var(--color-text-secondary); }
+
+.cartaoAtual { display: flex; align-items: center; gap: var(--spacing-md); flex-wrap: wrap; justify-content: space-between; }
+.cartaoNumero { margin: 0; font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.cartaoApoio { margin: var(--spacing-2xs) 0 0; font: var(--text-body-s); color: var(--color-text-tertiary); }
+.cartaoCampos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }
+
+.valorLinha { display: flex; align-items: baseline; gap: var(--spacing-xs); flex-wrap: wrap; }
+.valorPlano { margin: 0; font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); color: var(--color-text-primary); }
+.valorUnidade { font: var(--text-body-m); color: var(--color-text-tertiary); }
+
+.bloqueio { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.bloqueio p { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+
+.certificado { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.validade { display: flex; align-items: center; gap: var(--spacing-sm); flex-wrap: wrap; font: var(--text-body-m); color: var(--color-text-secondary); }
+
+.esqueleto { display: flex; flex-direction: column; gap: var(--spacing-md); }
+
+/* Envio de arquivo logo abaixo do subtítulo do Card: tira parte do respiro do topo do corpo */
+.envioArquivo { margin-top: calc(var(--spacing-md) * -1 + var(--spacing-sm) + var(--spacing-xs)); }
+
+/* Seção de formulário direto na tela (sem cartão): título e apoio a 8px, campos logo abaixo */
+.secaoForm { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.secaoTopo { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.apoioForm { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+
+.semCertificado { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-2xs); font: var(--text-body-m); color: var(--color-text-secondary); }
+
+/* Blocos do formulário de Minha empresa com respiro maior entre si */
+.formSecoes { display: flex; flex-direction: column; gap: var(--spacing-2xl); max-width: 40rem; }
+/* Links de texto alinhados à borda esquerda do conteúdo (compensam o padding do botão) */
+.linkEsq { margin-left: calc(var(--control-padding-x-sm) * -1); margin-bottom: calc(var(--spacing-xs) * -1 - var(--spacing-2xs)); } /* compensa o respiro vertical do botão: distância medida a partir do texto */
+.linkEsqIcone { margin-left: calc(var(--control-padding-x-icon-sm) * -1); }
+
+/* Salvar a 24px do último bloco do formulário (o gap entre blocos é 48px) */
+.formSecoes > .acoesFim { margin-top: calc(var(--spacing-lg) - var(--spacing-2xl)); }
+
+/* Página Certificado digital: duas seções com o mesmo peso, abaixo do título da página */
+.certPagina { display: flex; flex-direction: column; gap: var(--spacing-2xl); max-width: 56rem; width: 100%; }
+.certSecao { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.certTitulo { margin: 0; font: var(--text-subtitle-l); letter-spacing: var(--text-subtitle-l-tracking); color: var(--color-text-primary); }
+.certApoio { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.parceiros { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }
+.parceiroItem { display: flex; min-width: 0; }
+.parceiroCard { flex: 1; min-width: 0; }
+.parceiroCard > * { display: flex; flex-direction: column; gap: var(--spacing-md); height: 100%; }
+.parceiroTopo { display: flex; align-items: center; gap: var(--spacing-sm); min-width: 0; }
+.parceiroNome { margin: 0; font: var(--text-subtitle-m); letter-spacing: var(--text-subtitle-m-tracking); color: var(--color-text-primary); min-width: 0; overflow-wrap: anywhere; }
+.parceiroContatos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--spacing-xs); flex: 1; }
+.parceiroContatos li { display: flex; align-items: center; gap: var(--spacing-xs); min-width: 0; font: var(--text-body-s); color: var(--color-text-tertiary); }
+.parceiroContatos svg { flex-shrink: 0; }
+.parceiroLink { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-secondary); text-decoration: none; padding-block: var(--spacing-2xs); }
+.parceiroLink:hover { color: var(--color-text-link, var(--color-text-brand)); text-decoration: underline; }
+.parceiroLink:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-control-sm); }
+.srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 1023px) {
+  .certPagina { gap: var(--spacing-xl); }
+  .parceiros { grid-template-columns: minmax(0, 1fr); }
+}
+.parceiroAcao { width: 100%; }
+
+/* Ações do detalhe do colaborador (folha, afastamento, desligamento): em coluna e largura total no celular */
+.acoesDetalhe { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
+@media (max-width: 1023px) {
+  .topoCartao { flex-direction: column; align-items: stretch; }
+  .acoesDetalhe { flex-direction: column; }
+  .acoesDetalhe > * { width: 100%; }
+}
+
+/* Subtítulo do detalhe: função + situação + vínculo lado a lado */
+.apoioDetalhe { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xs) var(--spacing-sm); }
+.cartaoAnterior { display: flex; flex-direction: column; gap: var(--spacing-2xs); }
+.cartaoRotulo { margin: 0; font: var(--text-body-s); color: var(--color-text-secondary); }
+@media (max-width: 1023px) { .cartaoAtual > button { width: 100%; } }
+
+/* Ajuda do certificado digital (o "i" e a explicação em modal) */
+.subsecao { margin: 0; font: var(--text-subtitle-l); letter-spacing: var(--text-subtitle-l-tracking); color: var(--color-text-primary); }
+.ajudaLinha { display: block; margin-top: var(--spacing-xs); margin-left: calc(var(--control-padding-x-icon-sm) * -1); } /* texto colado à esquerda, alinhado ao subtítulo */
+.ajudaCorpo { display: flex; flex-direction: column; gap: var(--spacing-lg); }
+.ajudaTitulo { margin: 0 0 var(--spacing-xs); font: var(--text-subtitle-m); letter-spacing: var(--text-subtitle-m-tracking); color: var(--color-text-primary); }
+.ajudaTexto { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.ajudaLista { margin: 0; padding-left: var(--spacing-lg); display: flex; flex-direction: column; gap: var(--spacing-xs); font: var(--text-body-m); color: var(--color-text-secondary); }
+.ajudaAcao { margin-top: var(--spacing-sm); }
+
+/* Vincular ao eSocial: passos numerados, CNPJ em bloco próprio e ações em pilha no celular */
+/* O cartão do certificado dentro do modal usa o título nível 2 do modal, não o de página */
+.certModal :is(h2, h3, h4) { font: var(--text-subtitle-m); letter-spacing: var(--text-subtitle-m-tracking); }
+.passos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--spacing-md); counter-reset: passo; }
+.passos > li { display: grid; grid-template-columns: var(--spacing-lg) 1fr; column-gap: var(--spacing-sm); counter-increment: passo; }
+.passos > li::before { content: counter(passo) "."; font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.passoTitulo { margin: 0; font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.passoTexto { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.cnpjBloco { margin-top: var(--spacing-xs); display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); padding: var(--spacing-sm) var(--spacing-md); background: var(--color-bg-subtle); border-radius: var(--radius-card); font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.passoAcoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm); }
+@media (max-width: 1023px) { .passoAcoes { flex-direction: column; align-items: stretch; } .passoAcoes > * { width: 100%; } }
+/* Botão de texto ao fim da linha de ações: o texto encosta no botão anterior, sem o respiro interno */
+@media (min-width: 1024px) { .passoAjuda { margin-left: calc(var(--control-padding-x-md) * -1); } }
+.esocialRejeitado { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-sm); }
+.esocialRejeitado svg { color: var(--color-text-error); }
+.ajudaFim { padding-top: var(--spacing-md); border-top: var(--border-width-thin) solid var(--color-border-subtle); }
+@media (max-width: 1023px) { .ajudaAcao > * { width: 100%; } }
+
+/* Folha de pagamento: detalhe da remuneração e modal de rubricas */
+.rubricasCorpo { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.rubricasLista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.rubricaOpcao { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); padding: var(--spacing-xs) 0; border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.rubricaNome { font: var(--text-body-m); color: var(--color-text-primary); }
+.rubricaCodigo { font: var(--text-body-s); color: var(--color-text-tertiary); white-space: nowrap; }
+.rubricasPaginas { display: flex; justify-content: center; }
+.colunaDetalhe { display: flex; flex-direction: column; gap: var(--spacing-lg); max-width: 56rem; }
+.detalheTopo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-md); margin: 0; }
+.detalheTopo > div { display: flex; flex-direction: column; gap: var(--spacing-2xs); min-width: 0; }
+.detalheTopo dt { font: var(--text-body-s); color: var(--color-text-tertiary); }
+.detalheTopo dd { margin: 0; font: var(--text-body-m); color: var(--color-text-primary); overflow-wrap: anywhere; }
+@media (max-width: 1023px) { .detalheTopo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479px) { .detalheTopo { grid-template-columns: minmax(0, 1fr); } }
+.detalheGrade { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-lg); align-items: start; }
+.remunCorpo { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.remunAdicionar { display: flex; justify-content: flex-end; }
+.remunLista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.remunLinha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 11rem) calc(var(--spacing-xl) + var(--spacing-md)); align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm) 0; border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.remunLinha > :nth-child(3) { justify-self: end; }
+.remunRotulo { display: block; font: var(--text-body-m); color: var(--color-text-primary); min-width: 0; }
+.remunTotal { display: flex; justify-content: space-between; gap: var(--spacing-md); margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.remunTotal strong { font: var(--text-subtitle-m); color: var(--color-text-primary); }
+.pagamentoLinha { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-lg); flex-wrap: wrap; }
+.pagamentoLinha > :first-child { width: min(100%, 20rem); }
+.liquido { display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-2xs); margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.liquido strong { font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); color: var(--color-text-primary); }
+@media (max-width: 1023px) {
+  .remunAdicionar { display: block; }
+  /* rótulo longo quebra em vez de vazar do cartão; botão curto fica no tamanho do texto, à esquerda */
+  .remunAdicionar > button { width: 100%; max-width: 100%; height: auto; min-height: calc(var(--control-height-md) - var(--spacing-sm)); padding-block: var(--spacing-xs); white-space: normal; text-align: left; justify-content: flex-start; }
+  .remunLinha { grid-template-columns: minmax(0, 1fr) auto; }
+  .remunLinha > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .remunLinha > :nth-child(3) { grid-row: 1; grid-column: 2; min-width: 0; }
+  .liquido { align-items: flex-start; }
+}
+.periodo { display: flex; align-items: flex-end; gap: var(--spacing-sm); flex-wrap: wrap; }
+.periodo > :nth-child(1) { width: 9rem; }
+.periodo > :nth-child(2) { width: 14rem; }
+@media (max-width: 1023px) { .periodo > :nth-child(1), .periodo > :nth-child(2) { width: calc(50% - var(--spacing-xs)); } .periodo > button { width: 100%; } }
+
+/* Encerrar folha: prévia do DAE */
+.colunaDae { display: flex; flex-direction: column; gap: var(--spacing-lg); max-width: 48rem; }
+.competenciaBarra { margin: 0; padding: var(--spacing-sm) var(--spacing-md); border: var(--border-width-thin) solid var(--color-border-card); border-radius: var(--radius-md); background: var(--color-bg-subtle); font: var(--text-body-m); color: var(--color-text-secondary); }
+.competenciaBarra strong { color: var(--color-text-primary); }
+.daeApoio { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.linkTexto { color: var(--color-text-link); text-decoration: underline; }
+.daeSecao { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.daeTitulo { margin: 0; font: var(--text-subtitle-xl); letter-spacing: var(--text-subtitle-xl-tracking); color: var(--color-text-primary); }
+.daeEmitir { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
+@media (max-width: 1023px) { .daeEmitir > * { width: 100%; } }
+.dae { width: 100%; border-collapse: collapse; font: var(--text-body-m); color: var(--color-text-primary); }
+.dae + .dae { margin-top: var(--spacing-lg); }
+.daeLegenda { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dae thead th { padding: var(--spacing-sm); background: var(--color-bg-subtle); font: var(--text-subtitle-s); text-align: left; color: var(--color-text-secondary); }
+.dae thead th:last-child:not(.daeCentro) { text-align: right; }
+.dae thead th.daeCentro { text-align: center; }
+.dae tbody th { vertical-align: top; padding: var(--spacing-sm); font-weight: inherit; text-align: left; border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.dae td { vertical-align: top; padding: var(--spacing-sm); text-align: right; white-space: nowrap; border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.daeFilha th { padding-left: var(--spacing-lg); }
+.dae tbody .daeTotal th, .dae tbody .daeTotal td { padding-block: var(--spacing-md); vertical-align: middle; background: var(--color-bg-subtle); font: var(--text-subtitle-l); letter-spacing: var(--text-subtitle-l-tracking); border-bottom: 0; }
+.dae td { font-variant-numeric: tabular-nums; }
+.daeNotas { display: flex; gap: var(--spacing-sm); padding: var(--spacing-md); border-radius: var(--radius-md); background: var(--color-status-info-bg); color: var(--color-status-info-fg); font: var(--text-body-s); }
+.daeNotas > svg { flex-shrink: 0; }
+.daeNotas p { margin: 0 0 var(--spacing-2xs); }
+/* número da nota na linha do texto (sem sobrescrito); o texto que quebra fica alinhado depois do número */
+.daeNotas p:has(> .notaNum) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--spacing-xs); }
+.notaNum { font-variant-numeric: tabular-nums; }
+.colunaFolha { display: flex; flex-direction: column; gap: var(--spacing-lg); }
+.encerrarAcoes { display: flex; align-items: center; gap: var(--spacing-sm); }
+.encerrarGrupo { display: flex; align-items: center; gap: var(--spacing-sm); }
+.tituloComAcao { display: flex; flex-direction: column; gap: var(--spacing-md); margin-bottom: var(--spacing-md); }
+@media (max-width: 1023px) {
+  .encerrarAcoes { flex-wrap: wrap; }
+  .encerrarAcoes > .escolhaAncora, .encerrarGrupo { flex: 1 1 100%; }
+  .encerrarGrupo > .escolhaAncora { flex: 1 1 auto; }
+  .encerrarAcoes .escolhaAncora > button { width: 100%; }
+}
+
+/* Período da folha no desktop: dois seletores em texto, sem caixa em volta (a caixa aparece no hover, no foco e aberto) */
+.periodoSolto { display: flex; align-items: center; gap: var(--spacing-xs); flex-wrap: wrap; margin-inline: calc(var(--spacing-md) * -1); }
+.periodoSolto > :nth-child(1) { width: 10rem; }
+.periodoSolto > :nth-child(2) { width: 6.5rem; }
+.periodoSolto button[role="combobox"] { font: var(--text-subtitle-xl); letter-spacing: var(--text-subtitle-xl-tracking); background: transparent; border-color: transparent; }
+.periodoSolto button[role="combobox"]:hover { background: var(--color-bg-subtle); border-color: transparent; }
+.periodoSolto button[role="combobox"][aria-expanded="true"], .periodoSolto button[role="combobox"]:focus-visible { background: var(--color-bg-surface); }
+
+/* Seletor de competência da folha: botão compacto; ano com setas e grade de meses (4 colunas no popover, 3 no bottom sheet), 13º em linha própria */
+.competencia { display: flex; }
+.competenciaGatilho { display: inline-flex; }
+.competenciaCorpo { display: flex; flex-direction: column; gap: var(--spacing-md); min-width: 18rem; }
+.competenciaAno { display: flex; align-items: center; justify-content: center; gap: var(--spacing-md); }
+.competenciaAnoValor { min-width: 5rem; text-align: center; font: var(--text-body-xxl); font-weight: var(--font-weight-heading); letter-spacing: var(--text-body-xxl-tracking); color: var(--color-text-primary); }
+.competenciaMeses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-xs); }
+.competenciaDecimo { padding-top: var(--spacing-sm); border-top: var(--border-width-thin) solid var(--color-border-subtle); }
+.competenciaMeses > button, .competenciaDecimo > button { width: 100%; min-height: 2.75rem; font: var(--text-button-s); letter-spacing: var(--text-button-s-tracking); }
+@media (max-width: 1023px) {
+  .competencia, .competenciaGatilho { width: 100%; }
+  .competenciaGatilho > button { width: 100%; justify-content: space-between; }
+  .competenciaCorpo { min-width: 0; }
+  .competenciaMeses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Linha da folha sem remuneração (excluída): nome, selo e texto de apoio */
+.nomeSem { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-xs); }
+.nomeSemLinha { display: none; }
+
+/* Escolha do empregador (MEI ou pessoa física) para encerrar, emitir guia ou reabrir a folha */
+.escolhaAncora { display: inline-flex; }
+.escolhaTitulo { margin: 0 0 var(--spacing-sm); font: var(--text-body-s); color: var(--color-text-secondary); }
+.escolhaLista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-2xs); }
+.escolhaItem { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-2xs); width: 100%; padding: var(--spacing-sm); border: 0; border-radius: var(--radius-control); background: transparent; color: var(--color-text-primary); font: var(--text-body-m); text-align: left; cursor: pointer; }
+.escolhaItem:hover:not(:disabled) { background: var(--color-bg-subtle); }
+.escolhaItem:focus-visible { outline: none; box-shadow: var(--focus-glow); }
+.escolhaItem:disabled { cursor: not-allowed; color: var(--color-text-disabled); }
+.escolhaMotivo { font: var(--text-body-s); color: var(--color-text-secondary); }
+
+.selos { display: inline-flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-sm); }
+
+/* Consultar guias pagas */
+.guiaCorpo { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.tabelaRolavel { overflow-x: auto; }
+.guiaTabela { width: 100%; border-collapse: collapse; font: var(--text-body-m); color: var(--color-text-primary); }
+.guiaTabela th, .guiaTabela td { padding: var(--spacing-sm) var(--spacing-sm); text-align: left; border-bottom: var(--border-width-thin) solid var(--color-border-subtle); vertical-align: middle; }
+.guiaTabela thead th { font: var(--text-body-s); color: var(--color-text-secondary); font-weight: var(--font-weight-heading); }
+.guiaTabela tbody th { font-weight: inherit; }
+.guiaTabela .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.guiaTotal th, .guiaTotal td { font: var(--text-subtitle-m); border-bottom: 0; background: var(--color-bg-subtle); }
+.guiaFiltros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--spacing-md); }
+.guiaFiltros > * { flex: 0 1 14rem; min-width: 10rem; }
+.guiaLegenda { margin: 0; font: var(--text-body-s); color: var(--color-text-secondary); }
+.guiaValores { display: flex; flex-direction: column; align-items: flex-end; }
+.guiaPlano { display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-sm); align-items: center; }
+.linkBotao { padding: 0; border: 0; background: none; color: var(--color-text-link); font: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
+.linkBotao:focus-visible { outline: none; box-shadow: var(--focus-glow); border-radius: var(--radius-control); }
+
+.editLista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.editLinha { display: grid; grid-template-columns: minmax(0, 1.4fr) auto minmax(9rem, 11rem); align-items: center; gap: var(--spacing-md); padding: var(--spacing-sm) 0; border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.editValores { display: flex; gap: var(--spacing-lg); margin: 0; font: var(--text-body-s); color: var(--color-text-secondary); }
+.editValores dt { font: var(--text-body-xs); }
+.editValores dd { margin: 0; font: var(--text-body-m); color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+.editFixo { margin: 0; text-align: right; font: var(--text-body-m); font-variant-numeric: tabular-nums; }
+.editFgts { display: flex; flex-direction: column; gap: var(--spacing-sm); margin: 0; padding: var(--spacing-md); border: var(--border-width-thin) solid var(--color-border-subtle); border-radius: var(--radius-control); }
+.editFgts legend { padding: 0 var(--spacing-xs); font: var(--text-subtitle-s); }
+@media (max-width: 1023px) { .editLinha { grid-template-columns: 1fr; gap: var(--spacing-sm); } .editFixo { text-align: left; } }
+
+.ajudaCampo { margin: var(--spacing-xs) 0 0; font: var(--text-body-s); color: var(--color-text-secondary); }
+
+/* Equipe → Guias: título de seção dentro da aba Emitir guias */
+.guiaSecaoTitulo { margin: 0 0 var(--spacing-xs); font: var(--text-subtitle-l); color: var(--color-text-primary); }
+
+.autorizacaoLinha { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); flex-wrap: wrap; }
+.autorizacaoTexto { display: flex; align-items: center; gap: var(--spacing-sm); flex-wrap: wrap; }
+.autorizacaoLista { margin: 0; padding-left: var(--spacing-lg); display: grid; gap: var(--spacing-xs); font: var(--text-body-m); color: var(--color-text-primary); }
+.tituloFiltro { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); margin-bottom: var(--spacing-xs); }
+.tituloFiltro > * { margin-bottom: 0; }
+/* O botão Filtros tem área de toque maior que o título: a margem negativa evita que ele aumente a linha */
+.tituloFiltro > :last-child { margin-block: calc(var(--spacing-sm) * -1); }
+/* Mesmo espaço e fonte do apoio do TituloLista (título → subtítulo: xs; subtítulo → lista: md) */
+.apoioLista { margin: 0 0 var(--spacing-md); font: var(--text-body-s); color: var(--color-text-secondary); }
+/* Guias (desktop): o agrupador de filtros do Table sobe para a linha do título, à direita (a barra cobre a largura do cartão, sem pegar clique) */
+.filtroNoTitulo { position: relative; }
+.filtroNoTitulo [data-table-toolbar] { position: absolute; inset-block-start: var(--spacing-lg); inset-inline: 0; padding: 0 var(--spacing-lg); border: 0; background: transparent; pointer-events: none; }
+.filtroNoTitulo [data-table-toolbar] fieldset > * { pointer-events: auto; }
+.filtroNoTitulo [data-table-toolbar] fieldset > div { margin-inline-start: auto; }
+
+/* Estado vazio com ação: no celular o botão (ou os botões) ocupa a largura do cartão, respeitando o padding */
+@media (max-width: 1023px) {
+  .vazioAcaoCheia > div > div > :last-child { align-self: stretch; display: flex; flex-direction: column; gap: var(--spacing-sm); }
+  .vazioAcaoCheia > div > div > :last-child > * { width: 100%; }
+}
+/* Cartão Autorização de acesso: no celular o Revogar desce para baixo da data, em largura total */
+@media (max-width: 1023px) {
+  .cartaoAutorizacao > header { flex-direction: column; align-items: stretch; }
+  .cartaoAutorizacao > header > :last-child > * { width: 100%; }
+}
+
+/* Revogar autorização: pequeno (altura sm) com o mesmo arredondamento dos demais botões */
+.botaoRevogar.botaoRevogar { border-radius: var(--radius-control); }
+
+/* Assinatura: conteúdo das abas e ações do plano */
+.pilha { display: flex; flex-direction: column; gap: var(--spacing-lg); max-width: 40rem; }
+/* Botão de texto no início da linha: o texto alinha com o conteúdo do cartão (desconta o respiro interno do botão) */
+@media (min-width: 1024px) { .cancelarEsq { margin-inline-start: calc(-1 * var(--control-padding-x-md)); } }
+.ofertaPlano { margin: 0; font: var(--text-body-m); color: var(--color-text-secondary); }
+.linkOferta { padding: 0; border: 0; background: none; font: inherit; font-weight: var(--font-weight-label); color: var(--color-text-link); text-decoration: underline; cursor: pointer; }
+.rodapeCantos { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-sm); width: 100%; }
+.rodapeCantos > button { white-space: nowrap; flex: 0 0 auto; width: auto; }
+@media (max-width: 640px) { .rodapeCantos { flex-direction: column-reverse; align-items: stretch; } .rodapeCantos > button { width: 100%; white-space: normal; } }
+
+/* Colaboradores · lista vazia: aviso do prazo (secundário), ação principal e, abaixo, as vinculações ao eSocial agrupadas em outline */
+.vazioAcoes { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); width: 100%; }
+.vazioAviso { width: 100%; max-width: 32rem; text-align: left; }
+.vazioVincular { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm); }
+.vazioVincularTitulo { margin: 0; font: var(--text-body-s); color: var(--color-text-secondary); }
+.vazioVincularBotoes { display: flex; justify-content: center; gap: var(--spacing-sm); flex-wrap: wrap; }
+@media (max-width: 1023px) {
+  /* Aviso e botões alinhados ao respiro da tela (24px), como o título: o bloco do vazio já traz 16px de padding, que é devolvido aqui */
+  .vazioAcoes { width: calc(100% + var(--spacing-md) * 2); max-width: none; margin-inline: calc(var(--spacing-md) * -1); }
+  .vazioPrincipal, .vazioVincular, .vazioVincularBotoes { width: 100%; }
+  .vazioVincularBotoes { flex-direction: column; }
+  .vazioVincularBotoes > * { width: 100%; }
+}

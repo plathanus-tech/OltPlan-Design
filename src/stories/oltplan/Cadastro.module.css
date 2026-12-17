@@ -1,0 +1,56 @@
+/* Cadastro: só layout, com tokens. */
+.pagina { display: flex; justify-content: center; padding: var(--spacing-xl) var(--spacing-lg); }
+.coluna { width: 100%; max-width: 512px; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); animation: sobe 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.coluna > :not(:first-child) { width: 100%; }
+@keyframes sobe { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .coluna { animation: none; } }
+.titulo { margin: 0; font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--color-text-primary); }
+.apoio { margin: var(--spacing-sm) 0 0; font: var(--text-body-m); color: var(--color-text-tertiary); }
+.linha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }
+@media (max-width: 639px) { .linha { grid-template-columns: minmax(0, 1fr); } }
+.consulta { display: flex; align-items: flex-end; gap: var(--spacing-sm); flex-wrap: wrap; }
+.consulta > :first-child { flex: 1; min-width: 12rem; }
+.somenteLeitura { margin: 0; display: grid; gap: var(--spacing-xs); font: var(--text-body-m); color: var(--color-text-secondary); }
+.somenteLeitura dt { font: var(--text-body-s); color: var(--color-text-tertiary); }
+.somenteLeitura dd { margin: 0; color: var(--color-text-primary); }
+/* Subtítulo de seção: um degrau abaixo do título da etapa */
+.secao { margin: 0; font: var(--text-subtitle-xl); letter-spacing: var(--text-subtitle-xl-tracking); color: var(--color-text-primary); }
+.nascimento { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.4fr); gap: var(--spacing-sm); }
+.acoes { display: flex; justify-content: flex-start; gap: var(--spacing-sm); flex-wrap: wrap; }
+/* Desktop: Voltar numa ponta, Continuar na outra */
+.acoes { justify-content: space-between; }
+.acoes > span { display: none; }
+.acoes > button:last-child { margin-left: auto; }
+/* Primeira etapa (escolha do perfil): o Continuar ocupa a largura do card, também no desktop */
+.acoesCheia > button:last-child { width: 100%; margin-left: 0; }
+
+/* App: Continuar em largura total, Voltar logo abaixo */
+@media (max-width: 767px) {
+  .acoes { flex-direction: column-reverse; justify-content: flex-start; gap: var(--spacing-md); }
+  .acoes > * { width: 100%; }
+  .acoes > span { display: none; }
+}
+.grupo { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.legenda { padding: 0; margin-bottom: var(--spacing-xs); font: var(--text-body-m); font-weight: var(--font-weight-label); color: var(--color-text-primary); }
+.erroGrupo { margin: 0; font: var(--text-body-s); color: var(--color-action-error); }
+
+/* Planos e resumo */
+.preco { font: var(--text-heading-6); color: var(--color-text-primary); }
+.precoPeriodo { font: var(--text-body-m); color: var(--color-text-tertiary); }
+.beneficios { display: flex; flex-direction: column; gap: var(--spacing-xs); font: var(--text-body-m); color: var(--color-text-secondary); }
+.resumo { margin: 0; display: grid; gap: var(--spacing-sm); font: var(--text-body-m); }
+.resumo > div { display: flex; justify-content: space-between; gap: var(--spacing-md); }
+.resumo dt { color: var(--color-text-tertiary); flex-shrink: 0; }
+.resumo dd { margin: 0; text-align: right; color: var(--color-text-primary); overflow-wrap: anywhere; min-width: 0; }
+.economia { display: block; }
+.inclui { margin: 0; padding-inline-start: var(--spacing-md); display: flex; flex-direction: column; gap: var(--spacing-xs); font: var(--text-body-m); color: var(--color-text-secondary); }
+.resumo dd.semQuebra { white-space: nowrap; overflow-wrap: normal; }
+
+/* Resumo dentro do cartão do cadastro: contorno um tom mais escuro para aparecer */
+.cardResumo { border-color: var(--color-gray-200); }
+
+/* Período do valor no resumo: menor e mais claro que o valor */
+.resumoPeriodo { font: var(--text-body-s); color: var(--color-text-tertiary); }
+
+/* Título do card para o conteúdo: mesmo espaço dos cards da Início (20px) */
+.resumoColado { margin-top: calc(var(--spacing-xs) * -3); }

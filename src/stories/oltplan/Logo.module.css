@@ -1,0 +1,9 @@
+.logo { display: inline-flex; align-items: center; gap: var(--spacing-sm); }
+/* Seletor duplo: os componentes da Base (AppHeader, Sidebar) também dimensionam imagens do logo */
+.logo .icone { display: block; height: 2.5rem; width: 2.5rem; max-height: none; }
+.logo .nome { display: block; height: 1.25rem; width: auto; max-height: none; }
+
+/* Logo que segue o tema (fundo="auto"): colorido no claro, em branco no escuro (contraste) */
+.logo .versaoEscura { display: none; }
+:global([data-theme="dark"]) .logo .versaoEscura { display: block; }
+:global([data-theme="dark"]) .logo .versaoClara { display: none; }

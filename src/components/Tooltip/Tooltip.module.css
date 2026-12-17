@@ -1,0 +1,33 @@
+.wrapper { position: relative; display: inline-flex; }
+.fullWidth { display: flex; width: 100%; }
+
+/* A dica vive no <body> com posição fixa (calculada no componente): não é cortada por cards nem tabelas. */
+.tip {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  font: var(--text-body-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-control-sm);
+  width: max-content;
+  max-width: min(20rem, calc(100vw - var(--spacing-lg)));
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-fast), visibility var(--transition-fast);
+  box-shadow: var(--shadow-md);
+}
+.open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+.arrow {
+  position: absolute;
+  width: 6px; height: 6px;
+  background: var(--color-bg-inverse);
+  transform: rotate(45deg);
+}
+.top    .arrow { top: 100%; left: var(--seta); margin-left: -3px; margin-top: -3px; }
+.bottom .arrow { bottom: 100%; left: var(--seta); margin-left: -3px; margin-bottom: -3px; }
+.left   .arrow { left: 100%; top: var(--seta); margin-top: -3px; margin-left: -3px; }
+.right  .arrow { right: 100%; top: var(--seta); margin-top: -3px; margin-right: -3px; }

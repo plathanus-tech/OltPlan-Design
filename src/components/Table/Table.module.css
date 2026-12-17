@@ -1,0 +1,358 @@
+/* Table renderiza dentro de <Card padding="none">: container, título e borda vêm do Card.
+   Barra de rolagem: padrão global (tokens --scrollbar-*), ver tokens.css. */
+
+.tableWrap { width: 100%; overflow-x: auto; container-type: inline-size; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────*/
+.headerRow { border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+
+.th {
+  padding: var(--spacing-sm);
+  
+  font: var(--text-body-s); font-family: var(--font-display);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  border-right: var(--border-width-thin) solid var(--color-border-subtle);
+  text-align: left;
+  background: var(--color-bg-surface);
+}
+.th:last-child { border-right: none; }
+
+.sortBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-control-sm);
+}
+.sortBtn:hover { color: var(--color-text-primary); }
+.sortBtn:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+.sortIcon { display: inline-flex; align-items: center; color: var(--color-text-tertiary); flex-shrink: 0; }
+
+/* ── Body rows — zebra striping ──────────────────────────────────────────*/
+/* A primeira linha (e as ímpares) fica cinza, separando-se do cabeçalho; as pares usam a cor da tabela */
+.tr:nth-child(odd)  .td { background: var(--color-bg-stripe); }
+.tr:nth-child(even) .td { background: var(--color-bg-row); }
+.tr:hover .td { background: var(--color-bg-brand); }
+
+/* ── Data cells ──────────────────────────────────────────────────────────*/
+.td {
+  padding: var(--spacing-sm);
+  height: 3.25rem;
+  vertical-align: middle;
+  font: var(--text-body-s);
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-primary);
+  border-right: var(--border-width-thin) solid var(--color-border-subtle);
+}
+.td:last-child { border-right: none; }
+.tdActions { padding: 0 var(--spacing-sm); }
+
+/* Primeira e última coluna alinhadas ao título, toolbar e rodapé do card (--spacing-lg) */
+.th:first-child, .td:first-child { padding-left: var(--spacing-lg); }
+.th:last-child,  .td:last-child  { padding-right: var(--spacing-lg); }
+
+/* ── Coluna fixa à direita (ações) ────────────────────────────────────────
+   Regra do DS: ações ficam sempre visíveis; só as outras colunas rolam na horizontal.
+   O fundo acompanha a linha (zebra/hover) e a divisória à esquerda é um box-shadow inset
+   (bordas de tabela colapsada não acompanham o sticky). */
+.stickyRight {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  /* Sem `width` na coluna, a largura = conteúdo: os ícones ocupam o mesmo espaço em qualquer
+     tabela, em vez de o layout automático repartir a folga com esta coluna. */
+  width: 1px;
+  white-space: nowrap;
+  border-right: none;
+  box-shadow: inset var(--border-width-thin) 0 0 var(--color-border-card);
+}
+
+/* ── Cell — Link ─────────────────────────────────────────────────────────*/
+.cellLink {
+  font: var(--text-body-s);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-brand);
+  text-decoration: none;
+  border-radius: var(--radius-control-sm);
+}
+.cellLink:hover { text-decoration: underline; color: var(--color-action-primary-hover); }
+.cellLink:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ── Cell — Action buttons ───────────────────────────────────────────────*/
+/* ── Cell — Foto (type='image') ──────────────────────────────────────────
+   Miniaturas quadradas (40px) empilhadas: cada uma sobrepõe a seguinte, com um anel da cor da
+   superfície separando as bordas. A primeira fica na frente; “+N” fecha a pilha. */
+.thumbs { display: inline-flex; align-items: center; vertical-align: middle; isolation: isolate; }
+.thumbs > .thumb { box-shadow: 0 0 0 var(--border-width-medium) var(--color-bg-surface); }
+/* Sobreposição de 24px: das fotos de trás aparece só uma faixa de 16px */
+.thumbs > .thumb + .thumb { margin-left: calc(var(--spacing-lg) * -1); }
+.thumbs > .thumb:nth-child(1) { z-index: 3; }
+.thumbs > .thumb:nth-child(2) { z-index: 2; }
+.thumbs > .thumb:nth-child(3) { z-index: 1; }
+.thumb, .thumbEmpty {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: calc(var(--spacing-xl) + var(--spacing-sm)); height: calc(var(--spacing-xl) + var(--spacing-sm));
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-control-sm);
+  background: var(--color-bg-subtle);
+  object-fit: cover;
+}
+/* Sem foto: fundo de superfície para destacar tanto na linha branca quanto na listrada */
+.thumbEmpty { color: var(--color-text-tertiary); vertical-align: middle; background: var(--color-bg-surface); border-color: var(--color-border-disabled); }
+/* “+N”: contador logo após a pilha (fora dela, para o número não ficar coberto) */
+.thumbMore {
+  margin-left: var(--spacing-xs);
+  padding: var(--spacing-2xs) var(--spacing-xs);
+  font: var(--text-body-xs);
+  letter-spacing: var(--text-body-xs-tracking);
+  font-weight: var(--font-weight-label);
+  line-height: inherit;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-control-sm);
+}
+
+.cellActions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 0 var(--spacing-xs);
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-control-sm);
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+  flex-shrink: 0;
+}
+.actionBtn:hover { background: var(--color-bg-subtle); color: var(--color-text-secondary); }
+.actionBtn:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+.actionDanger:hover { background: var(--color-status-error-bg); color: var(--color-status-error-fg); }
+
+/* Estado vazio: o EmptyState ocupa a linha inteira, sem zebra nem hover */
+.emptyCell { padding: 0; background: var(--color-bg-surface); }
+/* O estado vazio ocupa a área das linhas e fica centrado na parte visível da tabela,
+   mesmo quando as colunas são mais largas que o card (rolagem horizontal). */
+.emptyArea {
+  position: sticky;
+  left: 0;
+  width: 100cqi;
+  padding: var(--spacing-lg) 0;
+}
+
+/* ── Loading state ───────────────────────────────────────────────────────*/
+.stateCell {
+  padding: var(--spacing-2xl) var(--spacing-md);
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font: var(--text-body-m);
+}
+
+/* ── Toolbar (busca/filtros) dentro do card ──────────────────────────────
+   Só layout: os controles mantêm o tamanho e o estilo do próprio componente. */
+.toolbar {
+  --control-height-md: 40px;   /* itens do topo da tabela (busca, filtros, período, botão Filtros) todos com 40px */
+  container: toolbar / inline-size;   /* o layout do celular segue a largura da própria linha */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: var(--border-width-thin) solid var(--color-border-subtle);
+}
+/* Busca + filtros. O <fieldset> só agrupa para o  (sem cadastros): com display: contents, busca,
+   filtros e ações se distribuem juntos na mesma linha e dividem as quebras em telas estreitas. */
+.toolbarControls { display: contents; }
+/* Conteúdo livre (`toolbar`): o primeiro item ocupa o espaço livre */
+.toolbarControls > * { flex: 1 1 calc(var(--spacing-3xl) * 3); min-width: 0; }
+.toolbarControls > :first-child { flex-grow: 2; }
+.toolbarControls > .toolbarSearch { flex: 2 1 calc(var(--spacing-3xl) * 3); }
+.toolbarControls > .toolbarFilter { flex: 0 1 calc(var(--spacing-3xl) * 4.5); min-width: calc(var(--spacing-3xl) * 3.5); }  /* cabe o período "dd/mm/aaaa – dd/mm/aaaa" sem cortar */
+.toolbarControls > .filtersAnchor { flex: 0 0 auto; }
+/* Desktop: o botão de filtros fica no lado oposto ao da tabela, junto das ações à direita */
+@container toolbar (min-width: 641px) {
+  .toolbarControls > .toolbarFilter.toolbarFilterFit { flex: 0 0 auto; min-width: 0; }
+  .toolbarControls > .filtersAnchor { margin-left: auto; }
+  .toolbar:has(.filtersAnchor) .toolbarActions { margin-left: 0; }
+}
+/* Celular: busca sozinha na 1ª linha; filtros + ações juntos na 2ª */
+@container toolbar (max-width: 640px) {
+  .toolbarControls > .toolbarSearch { flex-basis: 100%; }
+  /* Um filtro ou o botão “Filtros”: ocupam o espaço que sobra ao lado das ações */
+  .toolbarControls > .toolbarFilter { flex: 1 1 0; }
+  .toolbarControls > .filtersAnchor:not(.filtersIconOnly) { flex: 1 1 auto; }
+  .toolbarControls > .filtersAnchor:not(.filtersIconOnly) > button { width: 100%; }
+}
+/* Botão “Filtros” só com ícone (quando o texto não cabe ao lado das ações); o texto fica para leitor de tela */
+/* Quadrado de 44px, como os outros botões só de ícone */
+.filtersIconOnly > button { width: var(--control-height-md); padding-inline: 0; gap: 0; }
+.filtersIconOnly .filtersText { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* “Limpar filtros” no painel: botão com aparência de link (ação secundária), alvo ≥ 24px */
+.clearLink {
+  min-height: var(--spacing-lg);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--text-body-s);
+  letter-spacing: var(--text-body-s-tracking);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  border-radius: var(--radius-control-sm);
+}
+.clearLink:hover { color: var(--color-text-link-hover); }
+.clearLink:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+
+/* Ações à direita, no tamanho natural (novo registro, exportar…) */
+.toolbarActions { display: flex; align-items: center; gap: var(--spacing-sm); flex: 0 0 auto; margin-left: auto; }
+
+/* ── Rodapé com paginação (dentro do Card) ───────────────────────────────*/
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-top: var(--border-width-thin) solid var(--color-border-subtle);
+}
+.range {
+  font: var(--text-caption-m);
+  letter-spacing: var(--text-caption-m-tracking);
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Seleção de linhas ───────────────────────────────────────────────────
+   Coluna estreita à esquerda; linha selecionada com o fundo da marca (o checkbox também mostra o estado). */
+.thSelect, .tdSelect { width: 1px; white-space: nowrap; }
+.selectAll { display: inline-flex; align-items: center; gap: var(--spacing-sm); cursor: pointer; }
+.selectAllText { display: none; }
+/* Linha selecionada: mantém o fundo da listra (não confunde com os cinzas) e ganha uma barra da marca à esquerda;
+   o checkbox marcado é a outra pista (a cor não é a única). */
+.trSelected > .tdSelect { box-shadow: inset var(--border-width-thick) 0 0 var(--color-action-primary); }
+
+/* ── Celular: cada linha vira um card (mobileLayout="cards") ─────────────
+   Container query na área da tabela (.tableWrap): vale pela largura da própria tabela, não da tela.
+   Cabeçalho fica só para leitor de tela; cada célula mostra o rótulo da coluna (data-label). */
+@container (max-width: 640px) {
+  .cards, .cards tbody { display: block; }
+  .cards thead {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  /* Com seleção: o cabeçalho vira só a barra “Selecionar todos” no topo da lista */
+  .cards thead:has(.headerRowSelect) {
+    position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal;
+    display: block;
+  }
+  .cards .headerRowSelect { display: block; border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+  .cards .headerRowSelect > .th { display: none; }
+  .cards .headerRowSelect > .thSelect { display: block; width: auto; padding: var(--spacing-sm) var(--spacing-lg); }
+  .cards .selectAllText { display: inline; font: var(--text-body-s); letter-spacing: var(--text-body-s-tracking); color: var(--color-text-secondary); }
+  .cards .tr {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: var(--spacing-md);
+    row-gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--color-bg-surface);
+    border-bottom: var(--border-width-thin) solid var(--color-border-subtle);
+  }
+  .cards .tr .td,
+  .cards .tr:nth-child(odd) .td,
+  .cards .tr:nth-child(even) .td,
+  .cards .tr:hover .td {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md);
+    grid-column: 1 / -1;
+    height: auto; padding: 0;
+    background: none; border: 0; box-shadow: none;
+    text-align: right !important;   /* valor alinhado à direita, rótulo à esquerda */
+  }
+  /* Campo comum: “Rótulo ........ valor” */
+  .cards .cardField::before {
+    content: attr(data-label);
+    font: var(--text-caption-m);
+    letter-spacing: var(--text-caption-m-tracking);
+    color: var(--color-text-tertiary);
+    text-align: left;
+  }
+  /* Foto/avatar ao lado do título, no topo do card */
+  .cards .cardMedia { grid-column: 1 !important; grid-row: 1; justify-content: flex-start !important; }
+  .cards .cardTitle {
+    grid-row: 1;
+    justify-content: flex-start !important; text-align: left !important;
+    font: var(--text-subtitle-m);
+    letter-spacing: var(--text-subtitle-m-tracking);
+    color: var(--color-text-primary);
+  }
+  .cards .trHasMedia .cardTitle { grid-column: 2 !important; }
+  /* Checkbox na linha do título: [checkbox] [foto] [título] */
+  .cards .trHasSelect { grid-template-columns: auto 1fr; }
+  .cards .trHasSelect.trHasMedia { grid-template-columns: auto auto 1fr; }
+  .cards .cardSelect { grid-column: 1 !important; grid-row: 1; justify-content: flex-start !important; width: auto; }
+  .cards .trHasSelect .cardTitle { grid-column: 2 !important; }
+  .cards .trHasSelect.trHasMedia .cardMedia { grid-column: 2 !important; }
+  .cards .trHasSelect.trHasMedia .cardTitle { grid-column: 3 !important; }
+  .cards .trSelected { box-shadow: inset var(--border-width-thick) 0 0 var(--color-action-primary); }
+  .cards .trSelected > .tdSelect { box-shadow: none; }
+  /* Ações no rodapé do card, à direita, sem o sticky da tabela */
+  .cards .cardActions {
+    position: static;
+    width: auto;   /* desfaz o width: 1px da coluna fixa */
+    justify-content: flex-end !important;
+    padding-top: var(--spacing-sm) !important;
+    border-top: var(--border-width-thin) solid var(--color-border-subtle) !important;
+  }
+  .cards .cardHidden { display: none !important; }
+}
+
+/* Ações da linha em menu ⋮ */
+.menuList { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--spacing-2xs); }
+.menuItem { width: 100%; display: flex; align-items: center; gap: var(--spacing-sm); min-height: 2.5rem; padding: 0 var(--spacing-sm); border: 0; border-radius: var(--radius-control-sm); background: transparent; cursor: pointer; text-align: left; white-space: nowrap; font: var(--text-body-m); color: var(--color-text-primary); }
+.menuItem:hover { background: var(--color-bg-subtle); }
+.menuItem:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: calc(var(--focus-ring-width) * -1); }
+.menuIcon { display: inline-flex; color: var(--color-text-secondary); }
+.menuItemDanger, .menuItemDanger .menuIcon { color: var(--color-status-error-fg); }

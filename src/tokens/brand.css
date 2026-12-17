@@ -1,0 +1,86 @@
+/* ════════════════════════════════════════════════════════════════
+   BRAND — único arquivo que um novo projeto precisa editar
+   para trocar a identidade visual.
+
+   Tudo o que está aqui é opcional: o que não for alterado
+   mantém o padrão da Base. Não edite componentes nem tokens.css.
+   Guia completo: TOKENS.md
+   ════════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: "Carmen Sans";
+  src: url("../assets/fonts/CarmenSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Carmen Sans";
+  src: url("../assets/fonts/CarmenSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Carmen Sans";
+  src: url("../assets/fonts/CarmenSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Carmen Sans";
+  src: url("../assets/fonts/CarmenSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ─── Cores da marca ────────────────────────────────────────────
+     Informe a cor principal e a escala 50…950 abaixo.
+     Precisa ter contraste ≥ 4.5:1 com branco (texto do botão).
+     Se a cor for clara, defina também --color-on-action-primary.  */
+  --brand-primary:   var(--brand-600); /* Azul Marinho (Manual de Marca) */
+
+  /* Escala da marca (manual): a cor da marca fica no 600; 700…950 são os tons mais escuros que ela.
+     Os tokens --color-brand-50…950 (tokens.css) apontam para estes valores. */
+  --brand-50: #f1f5fb;
+  --brand-100: #e2eaf5;
+  --brand-200: #c7d6ea;
+  --brand-300: #a1b9d8;
+  --brand-400: #7695bf;
+  --brand-500: #496b9a;
+  --brand-600: #1c2f54;
+  --brand-700: #172746;
+  --brand-800: #122038;
+  --brand-900: #0d172a;
+  --brand-950: #080f1d;
+
+  /* ─── Links ─────────────────────────────────────────────────────
+     Os links seguem a cor da marca (≥ 4.5:1 exigido). Se a marca não
+     passar (Foundations/Contraste da marca), descomente para usar o
+     azul semântico:
+     --link-color:            var(--color-blue-600);
+     --link-color-hover:      var(--color-blue-700);
+     --link-color-dark:       var(--color-blue-400);
+     --link-color-dark-hover: var(--color-blue-300);                */
+
+  /* ─── Fontes────────────────────────────────────────────────────
+     display → títulos, botões e elementos de destaque
+     body    → textos, labels, campos, tabelas e descrições
+     Uma fonte só:  --font-display: var(--font-body);
+     Carregue as fontes em .storybook/preview-head.html e no app.   */
+  --font-display: 'Carmen Sans', 'Raleway', sans-serif;
+  --font-body:    'Carmen Sans', 'Roboto', sans-serif;
+
+  /* ─── Border radius ─────────────────────────────────────────────
+     Opcional. 1 = padrão da Base · 0 = quadrado · 1.5 = mais suave.
+     Para controle fino, sobrescreva os tokens semânticos:
+       --radius-control · --radius-control-sm · --radius-card
+       --radius-overlay · --radius-pill                              */
+  --radius-scale: 1;
+
+  /* Botões e campos mais arredondados, na linha do logo (Manual: bordas suaves). 12 = múltiplo de 4. */
+  --radius-control: calc(12px * var(--radius-scale, 1));
+}

@@ -1,0 +1,14 @@
+.coluna { display: flex; flex-direction: column; gap: var(--spacing-xl); max-width: 40rem; }
+.acesso { display: flex; align-items: center; gap: var(--spacing-md); min-width: 0; }
+.icone { display: inline-flex; flex: none; color: var(--color-text-secondary); }
+.textos { display: flex; flex-direction: column; gap: var(--spacing-xs); min-width: 0; }
+.rodape { display: flex; flex-direction: column; align-items: stretch; gap: var(--spacing-md); }
+
+/* Tema claro/escuro como no menu lateral: controle segmentado, acima de Sair */
+.tema { display: flex; gap: var(--spacing-2xs); padding: var(--spacing-2xs); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-control); }
+.temaSeg { flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--spacing-xs); min-height: 2.5rem; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--color-text-secondary); font: var(--text-body-s); cursor: pointer; }
+.temaAtivo { background: var(--color-action-primary); color: var(--color-text-inverse); }
+.temaSeg:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+
+/* Sair como link, alinhado à borda esquerda do conteúdo */
+.linkSair { align-self: center; }

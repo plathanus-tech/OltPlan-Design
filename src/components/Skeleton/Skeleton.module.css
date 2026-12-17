@@ -1,0 +1,43 @@
+/* Brilho que atravessa o placeholder. Com movimento reduzido, fica só a cor estática. */
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to   { background-position: -100% 0; }
+}
+
+.skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--color-skeleton) 30%,
+    var(--color-skeleton-shine) 50%,
+    var(--color-skeleton) 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; background: var(--color-skeleton); }
+}
+
+/* Texto: cada linha tem a altura da letra do contexto (1em) dentro da altura de linha, como o texto real */
+.lines { display: flex; flex-direction: column; gap: calc(var(--line-height-normal, 1.5) * 1em - 1em); width: 100%; }
+.text { width: 100%; height: 1em; margin-block: calc((var(--line-height-normal, 1.5) * 1em - 1em) / 2); }
+.lines > .text { margin-block: 0; }
+.rect { width: 100%; height: 120px; }
+.circle { border-radius: var(--radius-full); flex-shrink: 0; }
+
+.radius-sm { border-radius: var(--radius-control-sm); }
+.radius-md { border-radius: var(--radius-card); }
+.radius-full { border-radius: var(--radius-full); }
+
+
+
+.srOnly {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

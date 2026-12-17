@@ -1,0 +1,62 @@
+/* Editor de texto rico: mesma caixa dos campos (borda, raio, foco, erro). Barra compacta no topo, sem decoração extra. */
+.box {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--color-bg-surface);
+  border: var(--border-width-thin) solid var(--color-border-muted);
+  border-radius: var(--radius-control);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.box:hover { border-color: var(--color-border-default); }
+.box:focus-within { border-color: var(--color-border-focus); box-shadow: var(--focus-glow); }
+.invalid, .invalid:hover { border-color: var(--color-action-error); }
+.invalid:focus-within { box-shadow: var(--focus-glow-error); }
+.disabled, .disabled:hover { background: var(--color-status-disabled-bg); border-color: var(--color-border-disabled); }
+
+/* Barra: grupos de ferramentas à esquerda (quebram linha se faltar espaço), Visualizar à direita */
+.toolbar {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-sm);
+  padding: var(--spacing-xs);
+  background: var(--color-bg-surface);
+  border-bottom: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+}
+.groups { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2xs); min-width: 0; }
+.group { display: flex; align-items: center; gap: var(--spacing-2xs); }
+.group + .group { padding-left: var(--spacing-2xs); margin-left: var(--spacing-2xs); border-left: var(--border-width-thin) solid var(--color-border-subtle); }
+
+.tool, .modo {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-xs);
+  min-width: 2.25rem; height: 2.25rem; padding: 0 var(--spacing-xs);
+  border: none; border-radius: var(--radius-control-sm); background: transparent;
+  color: var(--color-text-secondary); font: var(--text-body-s); font-weight: var(--font-weight-label); font-family: inherit;
+  cursor: pointer; transition: background var(--transition-fast), color var(--transition-fast);
+}
+.tool:hover:not(:disabled), .modo:hover { background: var(--color-bg-subtle); color: var(--color-text-primary); }
+.tool:focus-visible, .modo:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: calc(var(--focus-ring-offset) * -1); }
+.tool:disabled { color: var(--color-text-disabled); cursor: not-allowed; }
+/* Ativo: fundo da marca bem leve e ícone na cor da marca (aria-pressed diz o mesmo ao leitor de tela) */
+.toolOn, .toolOn:hover:not(:disabled) { background: var(--color-bg-brand); color: var(--color-text-brand); }
+.modo { flex-shrink: 0; padding: 0 var(--spacing-sm); }
+.modoOn { color: var(--color-text-brand); }
+
+/* Área de edição ampla; clicar em qualquer lugar dela posiciona o cursor */
+.area { display: flex; flex-direction: column; min-height: 12rem; padding: var(--spacing-md) var(--spacing-lg); cursor: text; }
+.areaLg { min-height: 24rem; }
+.area > * { flex: 1; outline: none; }
+@media (max-width: 767px) { .area { padding: var(--spacing-md); } .areaLg { min-height: 18rem; } }
+
+/* Tipografia do conteúdo: a mesma no editor, na visualização e no app (RichTextView) */
+.prose { font: var(--text-body-m); line-height: var(--line-height-normal); color: var(--color-text-primary); overflow-wrap: anywhere; max-width: 72ch; }
+.prose > * + * { margin-top: var(--spacing-md); }
+.prose :where(p, ul, ol, h2, h3) { margin-block: 0; }
+.prose > * + :where(h2) { margin-top: var(--spacing-xl); }
+.prose > * + :where(h3) { margin-top: var(--spacing-lg); }
+.prose h2 { font: var(--text-subtitle-xl); letter-spacing: var(--text-subtitle-xl-tracking); color: var(--color-text-primary); }
+.prose h3 { font: var(--text-subtitle-m); letter-spacing: var(--text-subtitle-m-tracking); color: var(--color-text-primary); }
+.prose strong { font-weight: var(--font-weight-heading); }
+.prose ul, .prose ol { padding-left: var(--spacing-lg); }
+.prose li + li { margin-top: var(--spacing-xs); }
+.prose li > p { margin: 0; }
+.prose a { color: var(--color-text-link, var(--color-text-brand)); text-decoration: underline; text-underline-offset: 0.15em; }
+.prose a:hover { color: var(--color-text-link-hover, var(--color-text-brand)); }

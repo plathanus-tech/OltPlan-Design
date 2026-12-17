@@ -1,0 +1,162 @@
+/* A largura do próprio Stepper decide a versão compacta (celular), não a da tela */
+.root { container-type: inline-size; }
+
+.list { display: flex; margin: 0; padding: 0; list-style: none; }
+
+.step { position: relative; min-width: 0; }
+
+.item {
+  display: flex;
+  gap: var(--spacing-xs);
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  border-radius: var(--radius-control-sm);
+}
+.clickable { cursor: pointer; }
+.clickable:hover .label { text-decoration: underline; text-underline-offset: 2px; }
+.clickable:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ── Círculo ────────────────────────────────────────────────────────── */
+.marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: var(--border-width-medium) solid var(--color-border-muted);
+  border-radius: var(--radius-full);
+  font: var(--text-body-s);
+  letter-spacing: var(--text-body-s-tracking);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  /* Os algarismos da fonte ficam um pouco abaixo do centro da linha: sobe o texto para o círculo parecer centralizado */
+  padding-bottom: 0.08em;
+}
+@supports (text-box: trim-both cap alphabetic) {
+  .marker { padding-bottom: 0; text-box: trim-both cap alphabetic; }
+}
+.completed .marker {
+  background: var(--color-action-primary);
+  border-color: var(--color-action-primary);
+  color: var(--color-on-action-primary);
+}
+/* Atual: borda da marca + halo, para destacar sem depender só da cor do número */
+.current .marker {
+  border-color: var(--color-action-primary);
+  color: var(--color-text-brand);
+  box-shadow: 0 0 0 var(--spacing-2xs) var(--color-bg-brand);
+}
+/* Pendente: tom mais claro, quase desabilitado, mas o nome e o número continuam legíveis */
+.pending .marker {
+  border-color: var(--color-stepper-pending-line);
+  color: var(--color-stepper-pending-text);
+}
+.error .marker {
+  background: var(--color-action-error);
+  border-color: var(--color-action-error);
+  color: var(--color-on-action-error);
+}
+
+/* ── Textos ─────────────────────────────────────────────────────────── */
+.text { display: flex; flex-direction: column; gap: var(--spacing-2xs); min-width: 0; }
+.label {
+  font: var(--text-body-s);
+  letter-spacing: var(--text-body-s-tracking);
+  color: var(--color-text-primary);
+}
+.current .label { font-weight: var(--font-weight-label); color: var(--color-text-brand); }
+.pending .label { color: var(--color-stepper-pending-text); }
+.pending .description { color: var(--color-stepper-pending-description); }
+.error .label { color: var(--color-text-error); }
+.description {
+  font: var(--text-body-xs);
+  letter-spacing: var(--text-body-xs-tracking);
+  color: var(--color-text-tertiary);
+}
+
+/* ── Linha entre as etapas: na cor da marca até a etapa atual ───────────── */
+.connector { position: absolute; background: var(--color-stepper-pending-line); }
+.passed .connector { background: var(--color-action-primary); }
+
+/* Horizontal: rótulos centralizados sob os círculos; a linha vai do círculo atual ao próximo */
+.horizontal .step { flex: 1; display: flex; justify-content: center; }
+.horizontal .item { flex-direction: column; align-items: center; text-align: center; max-width: 100%; }
+.horizontal .connector {
+  top: calc(16px - var(--border-width-medium) / 2);
+  left: calc(50% + 16px + var(--spacing-xs));
+  right: calc(-50% + 16px + var(--spacing-xs));
+  height: var(--border-width-medium);
+}
+
+/* Vertical: círculo à esquerda, rótulo e descrição ao lado; a linha desce até a próxima etapa */
+.vertical .list { flex-direction: column; }
+.vertical .step { padding-bottom: var(--spacing-lg); }
+.vertical .step:last-child { padding-bottom: 0; }
+.vertical .item { flex-direction: row; align-items: flex-start; gap: var(--spacing-sm); }
+.vertical .text { padding-top: var(--spacing-2xs); }
+.vertical .connector {
+  left: calc(16px - var(--border-width-medium) / 2);
+  top: calc(32px + var(--spacing-xs));
+  bottom: var(--spacing-xs);
+  width: var(--border-width-medium);
+}
+
+/* Compacta (≤ 640px do Stepper): mesmos círculos e linhas, menores, e só o nome da etapa atual embaixo.
+   Os rótulos de todas as etapas continuam na lista para leitor de tela. */
+@container (max-width: 640px) {
+  .horizontal .text {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .horizontal .marker { width: 24px; height: 24px; font: var(--text-body-xs); font-weight: var(--font-weight-label); }
+  .horizontal .marker svg { width: 12px; height: 12px; }
+  .horizontal .connector {
+    top: calc(12px - var(--border-width-medium) / 2);
+    left: calc(50% + 12px + var(--spacing-xs));
+    right: calc(-50% + 12px + var(--spacing-xs));
+  }
+  /* Só o nome da etapa atual aparece, embaixo do próprio círculo (sem descrição). Nas pontas, alinha à borda
+     do próprio círculo (1ª: começa nele; última: termina nele), para não sair do Stepper. A lista reserva a altura de uma linha para ele. */
+  .horizontal .list { padding-bottom: calc(var(--spacing-xs) + 1.25rem); }
+  .horizontal .current .text {
+    top: calc(24px + var(--spacing-xs));
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+  }
+  .horizontal .current .description { display: none; }
+}
+
+/* O nome da etapa atual fica sempre centralizado sob o círculo. Só em Steppers muito estreitos (< 300px), onde o nome
+   sairia da tela nas pontas, ele alinha à borda do próprio círculo (1ª: começa nele; última: termina nele). */
+@container (max-width: 299px) {
+  .horizontal .current:first-child .text { left: calc(50% - 12px); transform: none; }
+  .horizontal .current:last-child .text { left: auto; right: calc(50% - 12px); transform: none; }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
