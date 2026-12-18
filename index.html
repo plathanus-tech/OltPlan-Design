@@ -1,177 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-
-    <title>@storybook/core - Storybook</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-
-    
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    
-    <style>
-      @font-face {
-        font-family: 'Nunito Sans';
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src: url('./sb-common-assets/nunito-sans-regular.woff2') format('woff2');
-      }
-
-      @font-face {
-        font-family: 'Nunito Sans';
-        font-style: italic;
-        font-weight: 400;
-        font-display: swap;
-        src: url('./sb-common-assets/nunito-sans-italic.woff2') format('woff2');
-      }
-
-      @font-face {
-        font-family: 'Nunito Sans';
-        font-style: normal;
-        font-weight: 700;
-        font-display: swap;
-        src: url('./sb-common-assets/nunito-sans-bold.woff2') format('woff2');
-      }
-
-      @font-face {
-        font-family: 'Nunito Sans';
-        font-style: italic;
-        font-weight: 700;
-        font-display: swap;
-        src: url('./sb-common-assets/nunito-sans-bold-italic.woff2') format('woff2');
-      }
-    </style>
-
-    <link href="./sb-manager/runtime.js" rel="modulepreload" />
-
-    
-    <link href="./sb-addons/storybook-core-core-server-presets-0/common-manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/essentials-controls-1/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/essentials-actions-2/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/essentials-docs-3/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/essentials-backgrounds-4/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/essentials-viewport-5/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/essentials-toolbars-6/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/essentials-measure-7/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/essentials-outline-8/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/interactions-9/manager-bundle.js" rel="modulepreload" />
-    
-    <link href="./sb-addons/a11y-10/manager-bundle.js" rel="modulepreload" />
-       
-
-    <style>
-      #storybook-root[hidden] {
-        display: none !important;
-      }
-    </style>
-
-    
-  </head>
-  <body>
-    <div id="root"></div>
-
-    
-    <script>
-      
-        
-          window['FEATURES'] = {
-  "argTypeTargetsV7": true,
-  "legacyDecoratorFileOrder": false,
-  "disallowImplicitActionsInRenderV8": true
-};
-        
-      
-        
-          window['REFS'] = {};
-        
-      
-        
-          window['LOGLEVEL'] = "info";
-        
-      
-        
-          window['DOCS_OPTIONS'] = {
-  "defaultName": "Docs",
-  "autodocs": "tag"
-};
-        
-      
-        
-          window['CONFIG_TYPE'] = "PRODUCTION";
-        
-      
-        
-      
-        
-      
-        
-          window['TAGS_OPTIONS'] = {
-  "dev-only": {
-    "excludeFromDocsStories": true
-  },
-  "docs-only": {
-    "excludeFromSidebar": true
-  },
-  "test-only": {
-    "excludeFromSidebar": true,
-    "excludeFromDocsStories": true
-  }
-};
-        
-      
-        
-          window['STORYBOOK_RENDERER'] = "react";
-        
-      
-        
-          window['STORYBOOK_BUILDER'] = "@storybook/builder-vite";
-        
-      
-        
-          window['STORYBOOK_FRAMEWORK'] = "@storybook/react-vite";
-        
-      
-    </script>
-    
-
-    <script type="module">
-      import './sb-manager/globals-runtime.js';
-      
-      
-        import './sb-addons/storybook-core-core-server-presets-0/common-manager-bundle.js';
-      
-        import './sb-addons/essentials-controls-1/manager-bundle.js';
-      
-        import './sb-addons/essentials-actions-2/manager-bundle.js';
-      
-        import './sb-addons/essentials-docs-3/manager-bundle.js';
-      
-        import './sb-addons/essentials-backgrounds-4/manager-bundle.js';
-      
-        import './sb-addons/essentials-viewport-5/manager-bundle.js';
-      
-        import './sb-addons/essentials-toolbars-6/manager-bundle.js';
-      
-        import './sb-addons/essentials-measure-7/manager-bundle.js';
-      
-        import './sb-addons/essentials-outline-8/manager-bundle.js';
-      
-        import './sb-addons/interactions-9/manager-bundle.js';
-      
-        import './sb-addons/a11y-10/manager-bundle.js';
-      
-      
-      import './sb-manager/runtime.js';
-    </script>
-  </body>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OltPlan · Design</title>
+<meta name="claude:search" content="Página de entrada do design do OltPlan, uma plataforma por assinatura para MEIs e empregadores domésticos. Três cartões levam ao sistema navegável, ao navegador de protótipo e ao Storybook com os componentes. Fundo claro, cartões grandes, tipografia sem serifa. Todos os dados exibidos nas telas são fictícios.">
+<style>
+  :root { --verde: #15803d; --texto: #1f2937; --suave: #4b5563; --borda: #d1d5db; --fundo: #f6f8f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--texto); background: var(--fundo); min-height: 100vh; }
+  main { max-width: 56rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  h1 { margin: 0 0 .5rem; font-size: 2rem; color: var(--verde); }
+  p.lead { margin: 0 0 2rem; color: var(--suave); line-height: 1.5; max-width: 40rem; }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  a.card { display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem; background: #fff; border: 1px solid var(--borda); border-radius: .75rem; text-decoration: none; color: inherit; }
+  a.card:hover { border-color: var(--verde); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  a.card:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+  .card h2 { margin: 0; font-size: 1.25rem; }
+  .card p { margin: 0; color: var(--suave); line-height: 1.45; font-size: .95rem; }
+  .card span { margin-top: auto; padding-top: .75rem; color: var(--verde); font-weight: 600; }
+  .aviso { margin-top: 2rem; font-size: .875rem; color: var(--suave); }
+  .perfis { margin-top: 1.5rem; font-size: .9rem; }
+  .perfis a { color: var(--verde); margin-right: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>OltPlan</h1>
+  <p class="lead">Design da plataforma para MEIs e empregadores domésticos, no site e no aplicativo. Escolha como quer ver.</p>
+  <div class="grid">
+    <a class="card" href="storybook/iframe.html?id=oltplan-sistema--produto-completo&amp;viewMode=story">
+      <h2>Sistema</h2>
+      <p>Só o produto, em tela cheia: começa no cadastro e leva à área do cliente.</p>
+      <span>Abrir o sistema →</span>
+    </a>
+    <a class="card" href="storybook/iframe.html?id=oltplan-sistema--prototipo&amp;viewMode=story">
+      <h2>Protótipo</h2>
+      <p>Árvore de jornadas e telas para percorrer e validar, com o que ainda falta marcado como “Em breve”.</p>
+      <span>Abrir o protótipo →</span>
+    </a>
+    <a class="card" href="storybook/index.html?path=/docs/getting-started-introduction--docs">
+      <h2>Storybook</h2>
+      <p>Componentes, cores, tipografia e telas, com a documentação de cada um.</p>
+      <span>Abrir o Storybook →</span>
+    </a>
+  </div>
+  <p class="perfis">Abrir o sistema já logado como:
+    <a href="storybook/iframe.html?id=oltplan-sistema--produto-logado-mei&amp;viewMode=story">MEI</a>
+    <a href="storybook/iframe.html?id=oltplan-sistema--produto-logado-empregador&amp;viewMode=story">Empregador</a>
+    <a href="storybook/iframe.html?id=oltplan-sistema--produto-logado-ambos&amp;viewMode=story">MEI e empregador</a>
+  </p>
+  <p class="aviso">Todos os dados são fictícios. Consultas à Receita e pagamento são simulações. A identidade visual (marca) ainda não foi aplicada.</p>
+</main>
+</body>
 </html>
